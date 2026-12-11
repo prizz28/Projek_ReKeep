@@ -288,20 +288,29 @@
 
                         @elseif ($item->status === 'approved')
 
-                            <div class="incoming-actions">
-                                <form
-                                    action="{{ route('requests.complete', $item->id) }}"
-                                    method="POST"
-                                    onsubmit="return confirm('Konfirmasi bahwa material sudah diserahkan kepada pengaju?')"
-                                >
-                                    @csrf
-                                    @method('PATCH')
+                            @if (!$item->handed_over_at)
+                                <div class="incoming-actions">
+                                    <form
+                                        action="{{ route('requests.complete', $item->id) }}"
+                                        method="POST"
+                                        onsubmit="return confirm('Konfirmasi bahwa material sudah diserahkan kepada pengaju?')"
+                                    >
+                                        @csrf
+                                        @method('PATCH')
 
-                                    <button type="submit" class="btn-incoming btn-complete">
-                                        Konfirmasi Penyerahan
-                                    </button>
-                                </form>
-                            </div>
+                                        <button type="submit" class="btn-incoming btn-complete">
+                                            Konfirmasi Penyerahan
+                                        </button>
+                                    </form>
+                                </div>
+                            @else
+                                <p style="margin-top: 15px; color: #218348;">
+                                    Penyerahan telah dikonfirmasi pada
+                                    {{ $item->handed_over_at->format('d M Y, H:i') }}.
+                                    Menunggu konfirmasi penerimaan dari pengaju.
+                                </p>
+                            @endif
+
                         @endif
 
                     </div>

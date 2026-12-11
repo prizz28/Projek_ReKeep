@@ -13,7 +13,8 @@ class MaterialRequestController extends Controller
     public function create(Material $material)
     {
         abort_unless(
-            $material->status === 'available',
+            $material->status === 'available' &&
+            (float) $material->quantity > 0,
             404,
             'Material tidak tersedia.'
         );
@@ -31,16 +32,8 @@ class MaterialRequestController extends Controller
     public function store(HttpRequest $httpRequest, Material $material)
     {
         $validated = $httpRequest->validate([
-            'quantity' => [
-                'required',
-                'numeric',
-                'min:0.01',
-            ],
-            'message' => [
-                'nullable',
-                'string',
-                'max:1000',
-            ],
+            'quantity' => ['required', 'numeric', 'min:0.01'],
+            'message' => ['nullable', 'string', 'max:1000'],
         ]);
 
         abort_if(
@@ -115,7 +108,6 @@ class MaterialRequestController extends Controller
     public function approve(MaterialRequest $request)
     {
         $approved = DB::transaction(function () use ($request) {
-
             $material = Material::whereKey($request->material_id)
                 ->lockForUpdate()
                 ->firstOrFail();
@@ -124,30 +116,24 @@ class MaterialRequestController extends Controller
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            // Hanya pemilik material yang boleh menyetujui
-            if ($material->user_id !== auth()->id()) {
-                abort(403, 'Kamu tidak memiliki izin menyetujui permintaan ini.');
-            }
+            abort_if(
+                $material->user_id !== auth()->id(),
+                403,
+                'Kamu tidak memiliki izin menyetujui permintaan ini.'
+            );
 
-            // Hanya permintaan pending yang dapat disetujui
             if ($lockedRequest->status !== 'pending') {
                 return false;
             }
 
-            // Pastikan material masih tersedia
-            if ($material->status !== 'available') {
-                return false;
-            }
-
-            // Pastikan stok masih mencukupi
             if (
+                $material->status !== 'available' ||
                 (float) $lockedRequest->quantity >
                 (float) $material->quantity
             ) {
                 return false;
             }
 
-            // Kurangi stok ketika permintaan disetujui
             $remainingQuantity = round(
                 (float) $material->quantity -
                 (float) $lockedRequest->quantity,
@@ -156,15 +142,13 @@ class MaterialRequestController extends Controller
 
             $material->update([
                 'quantity' => $remainingQuantity,
-                'status' => $remainingQuantity <= 0
-                    ? 'completed'
-                    : 'available',
             ]);
 
-            // Ubah status permintaan
             $lockedRequest->update([
                 'status' => 'approved',
             ]);
+
+            $this->syncMaterialStatus($material);
 
             return true;
         });
@@ -186,7 +170,6 @@ class MaterialRequestController extends Controller
     public function reject(MaterialRequest $request)
     {
         $rejected = DB::transaction(function () use ($request) {
-
             $material = Material::whereKey($request->material_id)
                 ->lockForUpdate()
                 ->firstOrFail();
@@ -195,9 +178,11 @@ class MaterialRequestController extends Controller
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            if ($material->user_id !== auth()->id()) {
-                abort(403, 'Kamu tidak memiliki izin menolak permintaan ini.');
-            }
+            abort_if(
+                $material->user_id !== auth()->id(),
+                403,
+                'Kamu tidak memiliki izin menolak permintaan ini.'
+            );
 
             if ($lockedRequest->status !== 'pending') {
                 return false;
@@ -223,11 +208,10 @@ class MaterialRequestController extends Controller
         );
     }
 
-    // CANCEL: Membatalkan permintaan dan mengembalikan stok jika sudah approved
+    // CANCEL: Membatalkan permintaan
     public function cancel(MaterialRequest $request)
     {
         $cancelled = DB::transaction(function () use ($request) {
-
             $material = Material::whereKey($request->material_id)
                 ->lockForUpdate()
                 ->firstOrFail();
@@ -236,39 +220,37 @@ class MaterialRequestController extends Controller
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            // Hanya pemohon yang boleh membatalkan
-            if ($lockedRequest->user_id !== auth()->id()) {
-                abort(403, 'Kamu tidak memiliki izin membatalkan permintaan ini.');
-            }
+            abort_if(
+                $lockedRequest->user_id !== auth()->id(),
+                403,
+                'Kamu tidak memiliki izin membatalkan permintaan ini.'
+            );
 
-            // Permintaan completed, rejected, atau cancelled tidak dapat dibatalkan
-            if (!in_array(
-                $lockedRequest->status,
-                ['pending', 'approved'],
-                true
-            )) {
+            if (
+                !in_array($lockedRequest->status, ['pending', 'approved'], true) ||
+                (
+                    $lockedRequest->status === 'approved' &&
+                    $lockedRequest->handed_over_at !== null
+                )
+            ) {
                 return false;
             }
 
-            // Jika sudah approved, kembalikan stok
             if ($lockedRequest->status === 'approved') {
-
-                $restoredQuantity = round(
-                    (float) $material->quantity +
-                    (float) $lockedRequest->quantity,
-                    2
-                );
-
                 $material->update([
-                    'quantity' => $restoredQuantity,
-                    'status' => 'available',
+                    'quantity' => round(
+                        (float) $material->quantity +
+                        (float) $lockedRequest->quantity,
+                        2
+                    ),
                 ]);
             }
 
-            // Ubah status menjadi cancelled
             $lockedRequest->update([
                 'status' => 'cancelled',
             ]);
+
+            $this->syncMaterialStatus($material);
 
             return true;
         });
@@ -286,11 +268,10 @@ class MaterialRequestController extends Controller
         );
     }
 
-    // COMPLETE: Mengonfirmasi penyerahan barang
+    // COMPLETE: Pemilik mengonfirmasi penyerahan material
     public function complete(MaterialRequest $request)
     {
-        $completed = DB::transaction(function () use ($request) {
-
+        $handedOver = DB::transaction(function () use ($request) {
             $material = Material::whereKey($request->material_id)
                 ->lockForUpdate()
                 ->firstOrFail();
@@ -299,36 +280,105 @@ class MaterialRequestController extends Controller
                 ->lockForUpdate()
                 ->firstOrFail();
 
-            // Hanya pemilik material yang dapat mengonfirmasi
-            if ($material->user_id !== auth()->id()) {
-                abort(403, 'Hanya pemilik material yang dapat mengonfirmasi penyerahan.');
-            }
+            abort_if(
+                $material->user_id !== auth()->id(),
+                403,
+                'Hanya pemilik material yang dapat mengonfirmasi penyerahan.'
+            );
 
-            // Hanya permintaan approved yang dapat diselesaikan
-            if ($lockedRequest->status !== 'approved') {
+            if (
+                $lockedRequest->status !== 'approved' ||
+                $lockedRequest->handed_over_at !== null
+            ) {
                 return false;
             }
 
-            // Stok tidak dikurangi lagi di sini.
-            // Stok sudah dikurangi ketika approve.
-
             $lockedRequest->update([
-                'status' => 'completed',
+                'handed_over_at' => now(),
             ]);
 
             return true;
         });
 
-        if (!$completed) {
+        if (!$handedOver) {
             return back()->with(
                 'error',
-                'Permintaan tidak dapat diselesaikan karena statusnya bukan approved.'
+                'Penyerahan tidak dapat dikonfirmasi. Periksa status permintaan.'
             );
         }
 
         return back()->with(
             'success',
-            'Penyerahan material berhasil dikonfirmasi.'
+            'Penyerahan berhasil dikonfirmasi. Menunggu pengaju mengonfirmasi penerimaan.'
         );
+    }
+
+    // CONFIRM RECEIVED: Pengaju mengonfirmasi penerimaan material
+    public function confirmReceived(MaterialRequest $request)
+    {
+        $received = DB::transaction(function () use ($request) {
+            $material = Material::whereKey($request->material_id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            $lockedRequest = MaterialRequest::whereKey($request->id)
+                ->lockForUpdate()
+                ->firstOrFail();
+
+            abort_if(
+                $lockedRequest->user_id !== auth()->id(),
+                403,
+                'Kamu tidak memiliki izin mengonfirmasi penerimaan ini.'
+            );
+
+            if (
+                $lockedRequest->status !== 'approved' ||
+                $lockedRequest->handed_over_at === null ||
+                $lockedRequest->received_at !== null
+            ) {
+                return false;
+            }
+
+            $lockedRequest->update([
+                'received_at' => now(),
+                'status' => 'completed',
+            ]);
+
+            $this->syncMaterialStatus($material);
+
+            return true;
+        });
+
+        if (!$received) {
+            return back()->with(
+                'error',
+                'Penerimaan belum dapat dikonfirmasi. Pastikan pemilik sudah mengonfirmasi penyerahan.'
+            );
+        }
+
+        return back()->with(
+            'success',
+            'Penerimaan material berhasil dikonfirmasi. Transaksi telah selesai.'
+        );
+    }
+
+    // Menyesuaikan status material berdasarkan stok dan permintaan aktif
+    private function syncMaterialStatus(Material $material): void
+    {
+        if ((float) $material->quantity > 0) {
+            $status = 'available';
+        } elseif (
+            MaterialRequest::where('material_id', $material->id)
+                ->where('status', 'approved')
+                ->exists()
+        ) {
+            $status = 'reserved';
+        } else {
+            $status = 'completed';
+        }
+
+        $material->update([
+            'status' => $status,
+        ]);
     }
 }

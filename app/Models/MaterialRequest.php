@@ -16,14 +16,15 @@ class MaterialRequest extends Model
         'quantity',
         'message',
         'status',
+        'handed_over_at',
+        'received_at',
     ];
 
-    protected function casts(): array
-    {
-        return [
-            'quantity' => 'decimal:2',
-        ];
-    }
+    protected $casts = [
+        'quantity' => 'decimal:2',
+        'handed_over_at' => 'datetime',
+        'received_at' => 'datetime',
+    ];
 
     // Relasi dengan pengguna yang meminta
     public function user(): BelongsTo

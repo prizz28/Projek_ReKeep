@@ -200,13 +200,16 @@
         @if ($requests->count() > 0)
 
             <div class="history-list">
+
                 @foreach ($requests as $item)
 
                     <div class="history-item">
 
                         <div class="history-top">
                             <div>
-                                <h2>{{ $item->material->name ?? 'Material tidak ditemukan' }}</h2>
+                                <h2>
+                                    {{ $item->material->name ?? 'Material tidak ditemukan' }}
+                                </h2>
 
                                 <p>
                                     Pemilik:
@@ -224,18 +227,23 @@
                                     @case('pending')
                                         Menunggu Persetujuan
                                         @break
+
                                     @case('approved')
                                         Disetujui
                                         @break
+
                                     @case('rejected')
                                         Ditolak
                                         @break
+
                                     @case('completed')
                                         Selesai
                                         @break
+
                                     @case('cancelled')
                                         Dibatalkan
                                         @break
+
                                     @default
                                         {{ ucfirst($item->status) }}
                                 @endswitch
@@ -257,8 +265,58 @@
                             </div>
                         @endif
 
-                        @if (in_array($item->status, ['pending', 'approved']))
+                        {{-- Informasi penyerahan dan penerimaan --}}
+                        @if ($item->handed_over_at)
+                            <div class="history-message">
+
+                                <p>
+                                    <strong>Penyerahan material:</strong>
+                                    {{ $item->handed_over_at->format('d M Y, H:i') }}
+                                </p>
+
+                                @if ($item->received_at)
+
+                                    <p>
+                                        <strong>Penerimaan material:</strong>
+                                        {{ $item->received_at->format('d M Y, H:i') }}
+                                    </p>
+
+                                @else
+
+                                    <p style="color: #9A6700;">
+                                        Pemilik sudah mengonfirmasi penyerahan.
+                                        Silakan konfirmasi jika material sudah kamu terima.
+                                    </p>
+
+                                    <form
+                                        action="{{ route('requests.confirmReceived', $item->id) }}"
+                                        method="POST"
+                                        style="margin-top: 12px;"
+                                        onsubmit="return confirm('Apakah kamu sudah menerima material ini?')"
+                                    >
+                                        @csrf
+                                        @method('PATCH')
+
+                                        <button type="submit" class="btn-request-submit">
+                                            Konfirmasi Penerimaan
+                                        </button>
+                                    </form>
+
+                                @endif
+
+                            </div>
+                        @endif
+
+                        {{-- Tombol pembatalan --}}
+                        @if (
+                            $item->status === 'pending' ||
+                            (
+                                $item->status === 'approved' &&
+                                !$item->handed_over_at
+                            )
+                        )
                             <div class="history-actions">
+
                                 <form
                                     action="{{ route('requests.cancel', $item->id) }}"
                                     method="POST"
@@ -271,12 +329,14 @@
                                         Batalkan Permintaan
                                     </button>
                                 </form>
+
                             </div>
                         @endif
 
                     </div>
 
                 @endforeach
+
             </div>
 
             <div style="margin-top: 25px;">
@@ -287,9 +347,11 @@
 
             <div class="history-empty">
                 <h2>Belum Ada Permintaan</h2>
+
                 <p>
                     Kamu belum pernah mengajukan permintaan material.
                 </p>
+
                 <a
                     href="{{ route('materials.index') }}"
                     class="btn-request-submit"

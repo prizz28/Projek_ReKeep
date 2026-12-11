@@ -84,7 +84,10 @@ Route::middleware('auth')->group(function () {
 
     Route::patch('/requests/{request}/complete', [MaterialRequestController::class, 'complete'])
         ->name('requests.complete');
-        
+    
+    Route::patch('/requests/{request}/confirm-received', [MaterialRequestController::class, 'confirmReceived'])
+        ->name('requests.confirmReceived');
+
     // ========================================
     // WANTED POSTS - CRUD + DETAIL
     // ========================================
