@@ -30,7 +30,12 @@
             <a href="{{ route('materials.index') }}" class="active">
                 Material
             </a>
-            <a href="#">Wanted Posts</a>
+            
+            <a href="{{ route('wanted-posts.index') }}">Wanted Posts</a>
+
+            @auth
+                <a href="{{ route('requests.history') }}">Permintaan</a>
+            @endauth
         </nav>
 
         <div class="nav-user">
@@ -230,13 +235,18 @@
                     @else
 
                         <div class="detail-actions">
-                            <button
-                                type="button"
-                                class="btn-request"
-                                onclick="alert('Fitur pengajuan material akan terhubung dengan Material Request.')"
-                            >
-                                Ajukan Permintaan
-                            </button>
+                            @if($material->status === 'available' && $material->quantity > 0)
+                                <a
+                                    href="{{ route('requests.create', $material->id) }}"
+                                    class="btn-request"
+                                >
+                                    Ajukan Permintaan
+                                </a>
+                            @else
+                                <button type="button" class="btn-request" disabled>
+                                    Material Tidak Tersedia
+                                </button>
+                            @endif
                         </div>
 
                     @endif
