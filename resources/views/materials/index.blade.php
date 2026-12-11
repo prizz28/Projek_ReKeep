@@ -24,12 +24,20 @@
 
         <nav class="nav-menu">
             <a href="/">Beranda</a>
+
             <a href="{{ route('materials.index') }}" class="active">
                 Material
             </a>
-             <a href="{{ route('wanted-posts.index') }}">
+
+            <a href="{{ route('wanted-posts.index') }}">
                 Wanted Posts
             </a>
+
+            @auth
+                <a href="{{ route('requests.history') }}">
+                    Permintaan
+                </a>
+            @endauth
         </nav>
 
         <div class="nav-user">
