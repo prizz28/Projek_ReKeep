@@ -5,6 +5,7 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\MaterialController;
+use App\Http\Controllers\MaterialRequestController;
 use App\Http\Controllers\WantedPostController;
 use App\Http\Controllers\Admin\UserController;
 
@@ -59,6 +60,31 @@ Route::middleware('auth')->group(function () {
         ])
         ->names('materials');
 
+    // MATERIAL REQUESTS
+    Route::get('/requests/create/{material}', [MaterialRequestController::class, 'create'])
+        ->name('requests.create');
+    
+    Route::post('/requests/{material}', [MaterialRequestController::class, 'store'])
+        ->name('requests.store');
+
+    Route::get('/requests/incoming', [MaterialRequestController::class, 'incoming'])
+        ->name('requests.incoming');
+
+    Route::get('/requests/history', [MaterialRequestController::class, 'history'])
+        ->name('requests.history');
+
+    Route::patch('/requests/{request}/approve', [MaterialRequestController::class, 'approve'])
+        ->name('requests.approve');
+
+    Route::patch('/requests/{request}/reject', [MaterialRequestController::class, 'reject'])
+        ->name('requests.reject');
+
+    Route::patch('/requests/{request}/cancel', [MaterialRequestController::class, 'cancel'])
+        ->name('requests.cancel');
+
+    Route::patch('/requests/{request}/complete', [MaterialRequestController::class, 'complete'])
+        ->name('requests.complete');
+        
     // ========================================
     // WANTED POSTS - CRUD + DETAIL
     // ========================================
