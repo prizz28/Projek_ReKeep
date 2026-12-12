@@ -10,7 +10,21 @@
      <style>
         .wanted-container { padding: 50px 0; }
         .wanted-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:25px; }
-        .wanted-card { background:white; border:1px solid var(--border); border-radius:15px; padding:22px; }
+        .wanted-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 22px;
+            transition: transform 0.3s ease,
+                        box-shadow 0.3s ease,
+                        border-color 0.3s ease;
+        }
+
+        .wanted-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(38, 155, 85, 0.4);
+            box-shadow: 0 14px 30px rgba(16, 59, 39, 0.14);
+        }
         .wanted-card h3 { color:var(--dark-green); margin:12px 0; }
         .wanted-card p { font-size:13px; color:var(--muted); margin-bottom:12px; }
         .wanted-actions { display:flex; gap:10px; margin-top:15px; }
@@ -20,6 +34,14 @@
         .wanted-filter input,.wanted-filter select { padding:12px; border:1px solid var(--border); border-radius:8px; }
         .wanted-filter button { padding:12px 18px; background:var(--green); color:white; border:0; border-radius:8px; cursor:pointer; }
         .alert-success { background:#E8F8EE; padding:15px; border-radius:8px; margin-bottom:20px; color:#218348; }
+        .wanted-filter { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin: 25px 0; }
+        .wanted-filter button,
+        .wanted-filter .btn-wanted-reset { display: inline-flex; align-items: center; justify-content: center; height: 42px; padding: 0 18px;
+            border-radius: 8px; font-family: inherit; font-size: 13px; font-weight: 600; line-height: 1; box-sizing: border-box; }
+        .wanted-filter button { background: var(--green); color: white; border: none; cursor: pointer; }
+        .wanted-filter .btn-wanted-reset { background: var(--white); color: var(--muted);
+            border: 1px solid var(--border); text-decoration: none; transition: 0.2s; }
+        .wanted-filter .btn-wanted-reset:hover { background: var(--cream); color: var(--green); border-color: var(--green); }
         @media(max-width:768px) { .wanted-grid { grid-template-columns:1fr; } }
     </style>
 
@@ -62,7 +84,7 @@
         </select>
 
         <button type="submit">Cari</button>
-        <a href="{{ route('wanted-posts.index') }}">Reset</a>
+        <a href="{{ route('wanted-posts.index') }}" class="btn-wanted-reset">Reset</a>
     </form>
 
     <div class="wanted-grid">
@@ -77,7 +99,11 @@
 
                 <p>{{ Str::limit($post->description ?? 'Tidak ada deskripsi.', 120) }}</p>
 
-                <p><strong>Jumlah:</strong> {{ $post->quantity }} {{ $post->unit }}</p>
+                <p>
+                    <strong>Jumlah:</strong>
+                    {{ rtrim(rtrim(number_format((float) $post->quantity, 2, '.', ''), '0'), '.') }}
+                    {{ $post->unit }}
+                </p>
 
                 <p><strong>Lokasi:</strong> {{ $post->location }}</p>
 

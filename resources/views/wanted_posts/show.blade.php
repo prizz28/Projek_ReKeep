@@ -45,7 +45,10 @@
 
             <div class="form-group">
                 <label>Jumlah</label>
-                <p>{{ $wantedPost->quantity }} {{ $wantedPost->unit }}</p>
+                <p>
+                    {{ rtrim(rtrim(number_format((float) $wantedPost->quantity, 2, '.', ''), '0'), '.') }}
+                    {{ $wantedPost->unit }}
+                </p>
             </div>
 
             <div class="form-group">
