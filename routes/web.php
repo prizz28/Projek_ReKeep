@@ -8,6 +8,7 @@ use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\MaterialRequestController;
 use App\Http\Controllers\WantedPostController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\User\DashboardController as UserDashboardController;
 
 // ========================================
 // HALAMAN UTAMA
@@ -41,9 +42,8 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
 
     // Dashboard User
-    Route::get('/user/dashboard', function () {
-        return view('user.dashboard');
-    })->name('user.dashboard');
+    Route::get('/user/dashboard', [UserDashboardController::class, 'index'])
+        ->name('user.dashboard');
 
     // ========================================
     // MATERIAL MANAGEMENT - CRUD + DETAIL

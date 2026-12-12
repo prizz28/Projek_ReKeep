@@ -9,7 +9,7 @@
 
 <body>
     @include('partials.navbar')
-    
+
     <h1>Selamat datang di ReKeep!</h1>
 
     <p>Halo, {{ auth()->user()->name }}</p>
@@ -22,6 +22,8 @@
         @csrf
         <button type="submit">Logout</button>
     </form>
+
+@include('partials.footer')
 
 </body>
 

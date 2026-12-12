@@ -395,28 +395,7 @@
 
 </main>
 
-{{-- FOOTER --}}
-<footer class="footer">
-
-    <div class="container footer-content">
-
-        <a href="/" class="logo footer-logo">
-            <span class="logo-icon">♻</span>
-            ReKeep
-        </a>
-
-        <p>
-            Bersama ReKeep, material yang tidak terpakai
-            dapat menjadi sesuatu yang bernilai.
-        </p>
-
-        <span>
-            © {{ date('Y') }} ReKeep. Reuse for a Better Future.
-        </span>
-
-    </div>
-
-</footer>
+@include('partials.footer')
 
 </body>
 </html>

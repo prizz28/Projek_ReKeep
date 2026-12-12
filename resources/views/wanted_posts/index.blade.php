@@ -117,13 +117,7 @@
 
 </main>
 
-<footer class="footer">
-    <div class="container footer-content">
-        <a href="/" class="logo footer-logo">♻ ReKeep</a>
-        <p>Reuse for a Better Future.</p>
-        <span>© {{ date('Y') }} ReKeep</span>
-    </div>
-</footer>
+@include('partials.footer')
 
 </body>
 </html>

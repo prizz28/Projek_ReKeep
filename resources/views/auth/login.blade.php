@@ -134,6 +134,8 @@
             <a href="{{ url('/register') }}">Daftar sekarang</a>
         </p>
     </div>
+    
+@include('partials.footer')
 
 </body>
 
