@@ -9,6 +9,7 @@ use App\Http\Controllers\MaterialRequestController;
 use App\Http\Controllers\WantedPostController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
+use App\Http\Controllers\AppreciationController;
 
 // ========================================
 // HALAMAN UTAMA
@@ -93,7 +94,16 @@ Route::middleware('auth')->group(function () {
     // ========================================
     Route::resource('wanted-posts', WantedPostController::class)
         ->names('wanted-posts');
+    
+    // ========================================
+    // APPRECIATION - LEADERBOARD & BADGES
+    // ========================================
+    Route::get('/leaderboard', [AppreciationController::class, 'leaderboard'])
+        ->name('appreciation.leaderboard');
 
+    Route::get('/my-badges', [AppreciationController::class, 'badges'])
+        ->name('appreciation.badges');
+    
     // Logout
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
