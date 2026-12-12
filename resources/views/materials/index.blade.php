@@ -243,7 +243,7 @@
                             <div class="material-meta">
 
                                 <span>
-                                    📦 {{ $material->quantity }}
+                                    📦 {{ rtrim(rtrim(number_format((float) $material->quantity, 2, '.', ''), '0'), '.') }}
                                     {{ $material->unit }}
                                 </span>
 
@@ -259,7 +259,12 @@
                                 Kondisi:
 
                                 <strong>
-                                    {{ ucfirst($material->condition) }}
+                                    {{ match(strtolower($material->condition ?? '')) {
+                                        'good' => 'Baik',
+                                        'fair' => 'Cukup Baik',
+                                        'poor' => 'Kurang Baik',
+                                        default => ucfirst($material->condition ?? '-'),
+                                    } }}
                                 </strong>
 
                             </div>

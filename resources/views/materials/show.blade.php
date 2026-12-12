@@ -24,8 +24,7 @@
     <div class="container">
 
         {{-- Tombol kembali --}}
-        <a href="{{ route('materials.index') }}"
-           class="btn-back">
+        <a href="{{ route('materials.index') }}" class="back-link">
             ← Kembali ke Material
         </a>
 
