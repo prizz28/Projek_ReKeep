@@ -28,6 +28,7 @@ class AppreciationController extends Controller
                 'COUNT(material_requests.id) * 10 as points'
             )
             ->groupBy('users.id', 'users.name')
+            ->havingRaw('COUNT(material_requests.id) > 0')
             ->orderByDesc('points')
             ->orderBy('users.name')
             ->get();

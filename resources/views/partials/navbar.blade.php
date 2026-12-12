@@ -44,6 +44,16 @@
                 </a>
             @endauth
 
+            <a href="{{ route('appreciation.leaderboard') }}"
+                class="{{ request()->routeIs('appreciation.leaderboard') ? 'active' : '' }}">
+                    Leaderboard
+            </a>
+
+            <a href="{{ route('appreciation.badges') }}"
+                class="{{ request()->routeIs('appreciation.badges') ? 'active' : '' }}">
+                    Badge Saya
+            </a>
+
         </nav>
 
         <div class="nav-user">
