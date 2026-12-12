@@ -100,8 +100,7 @@
                     >
 
                     <small>
-                        Maksimal {{ $material->quantity }} {{ $material->unit }}
-                        sesuai stok yang tersedia.
+                        Maksimal {{ rtrim(rtrim(number_format((float) $material->quantity, 2, '.', ''), '0'), '.') }} {{ $material->unit }}
                     </small>
                 </div>
 

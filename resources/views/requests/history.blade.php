@@ -234,8 +234,7 @@
                         <p>
                             Jumlah diminta:
                             <strong>
-                                {{ $item->quantity }}
-                                {{ $item->material->unit ?? '' }}
+                                {{ rtrim(rtrim(number_format((float) $item->quantity, 2, '.', ''), '0'), '.') }}
                             </strong>
                         </p>
 

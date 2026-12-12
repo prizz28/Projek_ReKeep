@@ -216,16 +216,14 @@
                         <p>
                             Jumlah diminta:
                             <strong>
-                                {{ $item->quantity }}
-                                {{ $item->material->unit ?? '' }}
+                                {{ rtrim(rtrim(number_format((float) $item->quantity, 2, '.', ''), '0'), '.') }}
                             </strong>
                         </p>
 
                         <p>
                             Stok material saat ini:
                             <strong>
-                                {{ $item->material->quantity ?? 0 }}
-                                {{ $item->material->unit ?? '' }}
+                                {{ rtrim(rtrim(number_format((float) ($item->material->quantity ?? 0), 2, '.', ''), '0'), '.') }}
                             </strong>
                         </p>
 
