@@ -112,8 +112,7 @@
                         <span>Jumlah Material</span>
 
                         <strong>
-                            {{ $material->quantity }}
-                            {{ $material->unit }}
+                            {{ rtrim(rtrim(number_format((float) $material->quantity, 2, '.', ''), '0'), '.') }} {{ $material->unit }}
                         </strong>
                     </div>
 

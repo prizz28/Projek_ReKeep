@@ -112,7 +112,7 @@
             </div>
 
             {{-- FORM PENCARIAN DAN FILTER --}}
-            <form action="{{ route('materials.index') }}"
+            <form action="{{ route('materials.index') }}#material-list"
                   method="GET"
                   class="filter-form">
 
@@ -369,18 +369,16 @@
                             ♻
                         </div>
 
-                        <h3>
-                            Material belum tersedia
-                        </h3>
+                        <h3>Material tidak ditemukan</h3>
 
                         <p>
-                            Belum ada material yang ditemukan.
-                            Coba gunakan kata kunci pencarian lain.
+                            Belum ada material yang sesuai dengan pencarianmu.
+                            Coba gunakan kata kunci atau filter lainnya.
                         </p>
 
                         <a href="{{ route('materials.create') }}"
-                           class="btn-add-material">
-                            + Tambah Material Pertama
+                        class="btn-add-material">
+                            + Tambah Material
                         </a>
 
                     </div>
