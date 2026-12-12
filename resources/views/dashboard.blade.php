@@ -8,7 +8,8 @@
 </head>
 
 <body>
-
+    @include('partials.navbar')
+    
     <h1>Selamat datang di ReKeep!</h1>
 
     <p>Halo, {{ auth()->user()->name }}</p>

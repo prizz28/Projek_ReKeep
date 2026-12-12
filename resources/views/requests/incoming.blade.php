@@ -139,26 +139,7 @@
 </head>
 <body>
 
-<header class="navbar">
-    <div class="container">
-        <a href="/" class="logo">ReKeep</a>
-
-        <nav class="nav-menu">
-            <a href="/">Beranda</a>
-            <a href="{{ route('materials.index') }}">Material</a>
-            <a href="{{ route('wanted-posts.index') }}">Wanted Posts</a>
-            <a href="{{ route('requests.history') }}" class="active">
-                Permintaan
-            </a>
-        </nav>
-
-        <div class="nav-auth">
-            @auth
-                <span>{{ auth()->user()->name }}</span>
-            @endauth
-        </div>
-    </div>
-</header>
+@include('partials.navbar')
 
 <main class="request-page">
     <div class="container">

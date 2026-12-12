@@ -13,35 +13,7 @@
 </head>
 <body>
 
-<header class="navbar">
-    <div class="container nav-content">
-
-        <a href="/" class="logo">
-            <span class="logo-icon">♻</span>
-            ReKeep
-        </a>
-
-        <nav class="nav-menu">
-            <a href="/">Beranda</a>
-            <a href="{{ route('materials.index') }}" class="active">
-                Material
-            </a>
-            <a href="#">Wanted Posts</a>
-        </nav>
-
-        <div class="nav-user">
-            <span class="user-name">{{ Auth::user()->name }}</span>
-
-            <form action="{{ route('logout') }}" method="POST">
-                @csrf
-                <button type="submit" class="btn-logout">
-                    Logout
-                </button>
-            </form>
-        </div>
-
-    </div>
-</header>
+@include('partials.navbar')
 
 <main class="form-page">
 

@@ -1,3 +1,4 @@
+@include('partials.navbar')
 <h1>Dashboard User ReKeep</h1>
 
 <p>Selamat datang, {{ auth()->user()->name }}</p>

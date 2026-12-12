@@ -14,47 +14,7 @@
 </head>
 <body>
 
-<header class="navbar">
-    <div class="container nav-content">
-
-        <a href="/" class="logo">
-            <span class="logo-icon">♻</span>
-            ReKeep
-        </a>
-
-        <nav class="nav-menu">
-            <a href="/">Beranda</a>
-
-            <a href="{{ route('materials.index') }}" class="active">
-                Material
-            </a>
-
-            <a href="{{ route('wanted-posts.index') }}">
-                Wanted Posts
-            </a>
-
-            @auth
-                <a href="{{ route('requests.history') }}">
-                    Permintaan
-                </a>
-            @endauth
-        </nav>
-
-        <div class="nav-user">
-            @auth
-                <span class="user-name">{{ Auth::user()->name }}</span>
-
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="btn-logout">
-                        Logout
-                    </button>
-                </form>
-            @endauth
-        </div>
-
-    </div>
-</header>
+@include('partials.navbar')
 
 <main>
 
