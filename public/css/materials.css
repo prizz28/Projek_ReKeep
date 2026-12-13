@@ -354,12 +354,13 @@ select {
     border: 1px solid var(--border);
     border-radius: 15px;
     overflow: hidden;
-    transition: 0.3s;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
 }
 
 .material-card:hover {
-    transform: translateY(-5px);
-    box-shadow: var(--shadow);
+    transform: translateY(-8px);
+    border-color: rgba(38, 155, 85, 0.4);
+    box-shadow: 0 14px 30px rgba(16, 59, 39, 0.14);
 }
 
 .material-image {
@@ -1244,4 +1245,105 @@ select {
         padding: 20px 15px;
     }
 
+}
+
+
+/* =========================================
+   PERBAIKAN HASIL PENCARIAN MATERIAL
+========================================= */
+
+/* Posisi tujuan setelah pencarian */
+#material-list {
+    scroll-margin-top: 95px;
+}
+
+/* Heading dan tombol tambah material */
+.material-heading-actions {
+    flex-shrink: 0;
+    justify-content: flex-end;
+}
+
+/* Tampilan ketika material tidak ditemukan */
+.empty-state {
+    grid-column: 1 / -1;
+    width: 100%;
+    min-width: 0;
+    min-height: 300px;
+    padding: 45px 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+}
+
+.empty-icon {
+    line-height: 1;
+    margin-bottom: 5px;
+}
+
+.empty-state h3 {
+    margin: 0;
+    font-size: 20px;
+}
+
+.empty-state p {
+    max-width: 450px;
+    line-height: 1.7;
+    margin: 0 0 10px;
+}
+
+.empty-state .btn-add-material {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: auto;
+    max-width: 100%;
+    min-height: 44px;
+    margin-top: 5px;
+    white-space: normal;
+    text-align: center;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .section-heading {
+        align-items: flex-start;
+    }
+
+    .material-heading-actions {
+        justify-content: flex-start;
+        width: 100%;
+    }
+
+    .empty-state {
+        min-height: 270px;
+        padding: 35px 18px;
+    }
+}
+
+@media (max-width: 480px) {
+    .material-heading-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .material-heading-actions .btn-add-material {
+        width: 100%;
+        text-align: center;
+    }
+
+    .empty-state h3 {
+        font-size: 18px;
+    }
+
+    .empty-state p {
+        font-size: 12px;
+    }
+
+    .empty-state .btn-add-material {
+        width: 100%;
+    }
 }

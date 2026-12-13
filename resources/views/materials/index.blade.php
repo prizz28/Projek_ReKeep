@@ -14,39 +14,7 @@
 </head>
 <body>
 
-<header class="navbar">
-    <div class="container nav-content">
-
-        <a href="/" class="logo">
-            <span class="logo-icon">♻</span>
-            ReKeep
-        </a>
-
-        <nav class="nav-menu">
-            <a href="/">Beranda</a>
-            <a href="{{ route('materials.index') }}" class="active">
-                Material
-            </a>
-             <a href="{{ route('wanted-posts.index') }}">
-                Wanted Posts
-            </a>
-        </nav>
-
-        <div class="nav-user">
-            @auth
-                <span class="user-name">{{ Auth::user()->name }}</span>
-
-                <form action="{{ route('logout') }}" method="POST">
-                    @csrf
-                    <button type="submit" class="btn-logout">
-                        Logout
-                    </button>
-                </form>
-            @endauth
-        </div>
-
-    </div>
-</header>
+@include('partials.navbar')
 
 <main>
 
@@ -144,7 +112,7 @@
             </div>
 
             {{-- FORM PENCARIAN DAN FILTER --}}
-            <form action="{{ route('materials.index') }}"
+            <form action="{{ route('materials.index') }}#material-list"
                   method="GET"
                   class="filter-form">
 
@@ -275,7 +243,7 @@
                             <div class="material-meta">
 
                                 <span>
-                                    📦 {{ $material->quantity }}
+                                    📦 {{ rtrim(rtrim(number_format((float) $material->quantity, 2, '.', ''), '0'), '.') }}
                                     {{ $material->unit }}
                                 </span>
 
@@ -291,7 +259,12 @@
                                 Kondisi:
 
                                 <strong>
-                                    {{ ucfirst($material->condition) }}
+                                    {{ match(strtolower($material->condition ?? '')) {
+                                        'good' => 'Baik',
+                                        'fair' => 'Cukup Baik',
+                                        'poor' => 'Kurang Baik',
+                                        default => ucfirst($material->condition ?? '-'),
+                                    } }}
                                 </strong>
 
                             </div>
@@ -396,18 +369,16 @@
                             ♻
                         </div>
 
-                        <h3>
-                            Material belum tersedia
-                        </h3>
+                        <h3>Material tidak ditemukan</h3>
 
                         <p>
-                            Belum ada material yang ditemukan.
-                            Coba gunakan kata kunci pencarian lain.
+                            Belum ada material yang sesuai dengan pencarianmu.
+                            Coba gunakan kata kunci atau filter lainnya.
                         </p>
 
                         <a href="{{ route('materials.create') }}"
-                           class="btn-add-material">
-                            + Tambah Material Pertama
+                        class="btn-add-material">
+                            + Tambah Material
                         </a>
 
                     </div>
@@ -427,28 +398,7 @@
 
 </main>
 
-{{-- FOOTER --}}
-<footer class="footer">
-
-    <div class="container footer-content">
-
-        <a href="/" class="logo footer-logo">
-            <span class="logo-icon">♻</span>
-            ReKeep
-        </a>
-
-        <p>
-            Bersama ReKeep, material yang tidak terpakai
-            dapat menjadi sesuatu yang bernilai.
-        </p>
-
-        <span>
-            © {{ date('Y') }} ReKeep. Reuse for a Better Future.
-        </span>
-
-    </div>
-
-</footer>
+@include('partials.footer')
 
 </body>
 </html>

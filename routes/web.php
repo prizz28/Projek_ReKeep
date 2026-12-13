@@ -5,8 +5,11 @@ use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\MaterialController;
+use App\Http\Controllers\MaterialRequestController;
 use App\Http\Controllers\WantedPostController;
 use App\Http\Controllers\Admin\UserController;
+use App\Http\Controllers\User\DashboardController as UserDashboardController;
+use App\Http\Controllers\AppreciationController;
 
 // ========================================
 // HALAMAN UTAMA
@@ -40,9 +43,8 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
 
     // Dashboard User
-    Route::get('/user/dashboard', function () {
-        return view('user.dashboard');
-    })->name('user.dashboard');
+    Route::get('/user/dashboard', [UserDashboardController::class, 'index'])
+        ->name('user.dashboard');
 
     // ========================================
     // MATERIAL MANAGEMENT - CRUD + DETAIL
@@ -59,12 +61,49 @@ Route::middleware('auth')->group(function () {
         ])
         ->names('materials');
 
+    // MATERIAL REQUESTS
+    Route::get('/requests/create/{material}', [MaterialRequestController::class, 'create'])
+        ->name('requests.create');
+    
+    Route::post('/requests/{material}', [MaterialRequestController::class, 'store'])
+        ->name('requests.store');
+
+    Route::get('/requests/incoming', [MaterialRequestController::class, 'incoming'])
+        ->name('requests.incoming');
+
+    Route::get('/requests/history', [MaterialRequestController::class, 'history'])
+        ->name('requests.history');
+
+    Route::patch('/requests/{request}/approve', [MaterialRequestController::class, 'approve'])
+        ->name('requests.approve');
+
+    Route::patch('/requests/{request}/reject', [MaterialRequestController::class, 'reject'])
+        ->name('requests.reject');
+
+    Route::patch('/requests/{request}/cancel', [MaterialRequestController::class, 'cancel'])
+        ->name('requests.cancel');
+
+    Route::patch('/requests/{request}/complete', [MaterialRequestController::class, 'complete'])
+        ->name('requests.complete');
+    
+    Route::patch('/requests/{request}/confirm-received', [MaterialRequestController::class, 'confirmReceived'])
+        ->name('requests.confirmReceived');
+
     // ========================================
     // WANTED POSTS - CRUD + DETAIL
     // ========================================
     Route::resource('wanted-posts', WantedPostController::class)
         ->names('wanted-posts');
+    
+    // ========================================
+    // APPRECIATION - LEADERBOARD & BADGES
+    // ========================================
+    Route::get('/leaderboard', [AppreciationController::class, 'leaderboard'])
+        ->name('appreciation.leaderboard');
 
+    Route::get('/my-badges', [AppreciationController::class, 'badges'])
+        ->name('appreciation.badges');
+    
     // Logout
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');

@@ -8,6 +8,7 @@
 </head>
 
 <body>
+    @include('partials.navbar')
 
     <h1>Selamat datang di ReKeep!</h1>
 
@@ -21,6 +22,8 @@
         @csrf
         <button type="submit">Logout</button>
     </form>
+
+@include('partials.footer')
 
 </body>
 
