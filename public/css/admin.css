@@ -1,18 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --primary: #3D8B63;
-    --primary-dark: #286747;
-    --primary-light: #E8F4EC;
-    --background: #F5F7F4;
+    --primary: #269B55;
+    --primary-dark: #103B27;
+    --primary-light: #E5F3E9;
+
+    --background: #FAFAF2;
     --white: #FFFFFF;
-    --text: #26352C;
-    --muted: #849188;
-    --border: #E8EDE8;
-    --yellow: #F5C85B;
-    --red: #E97878;
-    --blue: #6C9BCF;
-    --shadow: 0 5px 24px rgba(40, 70, 50, 0.06);
+
+    --text: #35443A;
+    --muted: #7B897F;
+    --border: #E5EAE3;
+
+    --yellow: #FFC400;
+    --red: #DC5555;
+    --blue: #0875C9;
+
+    --shadow: 0 8px 25px rgba(16, 59, 39, 0.08);
 }
 
 * {
@@ -193,7 +197,7 @@ button {
 /* Welcome */
 
 .welcome-card {
-    background: linear-gradient(115deg, #286747, #4A9B70);
+    background: linear-gradient(115deg, #103B27, #269B55);
     color: white;
     padding: 27px 30px;
     border-radius: 17px;

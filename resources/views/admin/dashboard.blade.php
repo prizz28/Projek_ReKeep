@@ -36,12 +36,12 @@
                     <span class="nav-text">Kategori</span>
                 </a>
 
-                <a href="#" class="nav-link">
+                <a href="{{ route('materials.index') }}" class="nav-link">
                     <span class="nav-icon">♻</span>
                     <span class="nav-text">Material</span>
                 </a>
 
-                <a href="#" class="nav-link">
+                <a href="{{ route('admin.dashboard') }}#latest-requests" class="nav-link">
                     <span class="nav-icon">♧</span>
                     <span class="nav-text">Permintaan</span>
                 </a>
@@ -186,7 +186,7 @@
 
 
             <!-- REQUEST STATISTICS -->
-            <section class="content-card">
+            <section class="content-card" id="latest-requests">
 
                 <div class="card-heading">
                     <h3>Total Permintaan Material</h3>
