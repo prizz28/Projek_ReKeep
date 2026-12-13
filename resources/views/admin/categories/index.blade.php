@@ -5,19 +5,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Kategori - ReKeep</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <style>
+    <style>       
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: Arial, sans-serif;
+            font-family: 'Poppins', sans-serif;
         }
 
         body {
-            background: #F4F5FA;
-            padding: 30px;
-            color: #252B48;
+            background: #FAFAF2;
+            padding: 35px 30px;
+            color: #35443A;
+            min-height: 80vh;
         }
 
         .container {
@@ -35,43 +37,61 @@
 
         h1 {
             font-size: 26px;
+            font-weight: 700;
+            color: #103B27;
             margin-bottom: 7px;
         }
 
         .subtitle {
-            color: #777;
+            color: #7B897F;
+            font-size: 14px;
         }
 
         .btn {
             display: inline-block;
-            padding: 12px 18px;
-            border-radius: 9px;
+            padding: 10px 17px;
+            border-radius: 8px;
             text-decoration: none;
             border: none;
             cursor: pointer;
-            font-weight: bold;
+            font-weight: 600;
+            font-size: 13px;
+            transition: .2s ease;
         }
 
         .btn-primary {
-            background: #6C63FF;
+            background: #269B55;
             color: white;
         }
 
+        .btn-primary:hover {
+            background: #103B27;
+        }
+
         .btn-edit {
-            background: #FFD166;
-            color: #252B48;
+            background: #FFF3CC;
+            color: #8A6500;
+        }
+
+        .btn-edit:hover {
+            background: #FFE49A;
         }
 
         .btn-delete {
-            background: #FCE1E1;
+            background: #FCE8E6;
             color: #C0392B;
         }
 
+        .btn-delete:hover {
+            background: #F8D1CD;
+        }
+
         .card {
-            background: white;
+            background: #FFFFFF;
+            border: 1px solid #E5EAE3;
             border-radius: 15px;
             padding: 25px;
-            box-shadow: 0 5px 20px rgba(0, 0, 0, .04);
+            box-shadow: 0 8px 25px rgba(16, 59, 39, 0.08);
             overflow-x: auto;
         }
 
@@ -85,49 +105,72 @@
         td {
             padding: 15px;
             text-align: left;
-            border-bottom: 1px solid #eee;
-        }
-
-        th {
-            color: #777;
+            border-bottom: 1px solid #E5EAE3;
             font-size: 13px;
         }
 
+        th {
+            color: #7B897F;
+            font-size: 12px;
+            font-weight: 600;
+            background: #FAFAF2;
+        }
+
+        td {
+            color: #35443A;
+        }
+
+        tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        tbody tr:hover {
+            background: #FAFCF8;
+        }
+
         .alert {
-            padding: 13px;
+            padding: 13px 16px;
             border-radius: 8px;
             margin-bottom: 18px;
+            font-size: 13px;
         }
 
         .success {
-            background: #DDF5E6;
+            background: #E5F3E9;
             color: #247548;
+            border: 1px solid #C9E7D2;
         }
 
         .error {
-            background: #FCE1E1;
+            background: #FCE8E6;
             color: #C0392B;
+            border: 1px solid #F3D0CC;
         }
 
         .actions {
             display: flex;
+            align-items: center;
             gap: 8px;
         }
 
         .empty {
             text-align: center;
-            color: #888;
+            color: #7B897F;
             padding: 30px;
         }
 
-        @media(max-width: 600px) {
+        @media (max-width: 600px) {
             body {
-                padding: 15px;
+                padding: 20px 15px;
             }
 
             .header {
                 align-items: flex-start;
                 flex-direction: column;
+            }
+
+            .card {
+                padding: 15px;
             }
         }
     </style>
