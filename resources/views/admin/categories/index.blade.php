@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Kategori - ReKeep</title>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 
     <style>       
         * {
@@ -13,26 +14,6 @@
             margin: 0;
             padding: 0;
             font-family: 'Poppins', sans-serif;
-        }
-
-        body {
-            background: #FAFAF2;
-            padding: 35px 30px;
-            color: #35443A;
-            min-height: 80vh;
-        }
-
-        .container {
-            max-width: 1100px;
-            margin: auto;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            margin-bottom: 25px;
         }
 
         h1 {
@@ -84,15 +65,6 @@
 
         .btn-delete:hover {
             background: #F8D1CD;
-        }
-
-        .card {
-            background: #FFFFFF;
-            border: 1px solid #E5EAE3;
-            border-radius: 15px;
-            padding: 25px;
-            box-shadow: 0 8px 25px rgba(16, 59, 39, 0.08);
-            overflow-x: auto;
         }
 
         table {
@@ -158,126 +130,187 @@
             color: #7B897F;
             padding: 30px;
         }
-
-        @media (max-width: 600px) {
-            body {
-                padding: 20px 15px;
-            }
-
-            .header {
-                align-items: flex-start;
-                flex-direction: column;
-            }
-
-            .card {
-                padding: 15px;
-            }
-        }
     </style>
 </head>
 
 <body>
 
-    <div class="container">
+    <div class="dashboard-layout">
 
-        <div class="header">
-            <div>
-                <h1>Kelola Kategori</h1>
-                <p class="subtitle">
-                    Kelola kategori material ReKeep.
-                </p>
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">R</div>
+                <span class="brand-name">ReKeep</span>
             </div>
 
-            <a href="{{ route('admin.categories.create') }}" class="btn btn-primary">
-                + Tambah Kategori
-            </a>
-        </div>
+            <div class="menu-label">MENU UTAMA</div>
 
-        @if(session('success'))
-            <div class="alert success">
-                {{ session('success') }}
+            <nav class="nav-menu">
+
+                <a href="{{ route('admin.dashboard') }}" class="nav-link">
+                    <span class="nav-icon">▦</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
+
+                <a href="{{ route('admin.categories.index') }}" class="nav-link active">
+                    <span class="nav-icon">▤</span>
+                    <span class="nav-text">Kategori</span>
+                </a>
+
+                <a href="{{ route('materials.index') }}" class="nav-link">
+                    <span class="nav-icon">♻</span>
+                    <span class="nav-text">Material</span>
+                </a>
+
+                <a href="{{ route('admin.dashboard') }}#latest-requests" class="nav-link">
+                    <span class="nav-icon">♧</span>
+                    <span class="nav-text">Permintaan</span>
+                </a>
+
+                <a href="{{ route('admin.users.index') }}" class="nav-link">
+                    <span class="nav-icon">♙</span>
+                    <span class="nav-text">Pengguna</span>
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="admin-profile">
+                    <div class="profile-avatar">
+                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                    </div>
+
+                    <div class="profile-info">
+                        <strong>{{ auth()->user()->name }}</strong>
+                        <span>Administrator</span>
+                    </div>
+                </div>
+
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
+
+                    <button type="submit" class="nav-link"
+                        style="width:100%; background:none; border:0; cursor:pointer; text-align:left;">
+                        <span class="nav-icon">↪</span>
+                        <span class="nav-text">Logout</span>
+                    </button>
+                </form>
+
             </div>
-        @endif
 
-        @if(session('error'))
-            <div class="alert error">
-                {{ session('error') }}
-            </div>
-        @endif
+        </aside>
 
-        <div class="card">
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>No</th>
-                        <th>Nama Kategori</th>
-                        <th>Deskripsi</th>
-                        <th>Dibuat</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
+            <header class="topbar">
+                <div>
+                    <h1 class="page-title">Kelola Kategori</h1>
+                    <p class="page-subtitle">
+                        Kelola kategori material yang tersedia di ReKeep.
+                    </p>
+                </div>
 
-                <tbody>
+                <div class="admin-badge">ADMIN PANEL</div>
+            </header>
 
-                    @forelse($categories as $category)
+            @if(session('success'))
+                <div class="alert success">
+                    {{ session('success') }}
+                </div>
+            @endif
 
-                        <tr>
-                            <td>{{ $loop->iteration }}</td>
+            @if(session('error'))
+                <div class="alert error">
+                    {{ session('error') }}
+                </div>
+            @endif
 
-                            <td>
-                                <strong>{{ $category->name }}</strong>
-                            </td>
+            <section class="content-card">
 
-                            <td>
-                                {{ $category->description ?? '-' }}
-                            </td>
+                <div class="card-heading">
+                    <h3>Daftar Kategori</h3>
 
-                            <td>
-                                {{ $category->created_at->format('d/m/Y') }}
-                            </td>
+                    <a href="{{ route('admin.categories.create') }}" class="btn-add-category">
+                        + Tambah Kategori
+                    </a>
+                </div>
 
-                            <td>
-                                <div class="actions">
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Kategori</th>
+                                <th>Deskripsi</th>
+                                <th>Dibuat</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
 
-                                    <a href="{{ route('admin.categories.edit', $category->id) }}" class="btn btn-edit">
-                                        Edit
-                                    </a>
+                        <tbody>
+                            @forelse($categories as $category)
+                                <tr>
+                                    <td>{{ $loop->iteration }}</td>
 
-                                    <form action="{{ route('admin.categories.destroy', $category->id) }}" method="POST"
-                                        onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
+                                    <td>
+                                        <strong>{{ $category->name }}</strong>
+                                    </td>
 
-                                        @csrf
-                                        @method('DELETE')
+                                    <td>
+                                        {{ $category->description ?? '-' }}
+                                    </td>
 
-                                        <button type="submit" class="btn btn-delete">
-                                            Hapus
-                                        </button>
+                                    <td>
+                                        {{ $category->created_at->format('d/m/Y') }}
+                                    </td>
 
-                                    </form>
+                                    <td>
+                                        <div class="category-actions">
 
-                                </div>
-                            </td>
-                        </tr>
+                                            <a href="{{ route('admin.categories.edit', $category->id) }}"
+                                                class="btn-edit-category">
+                                                Edit
+                                            </a>
 
-                    @empty
+                                            <form action="{{ route('admin.categories.destroy', $category->id) }}"
+                                                method="POST"
+                                                onsubmit="return confirm('Yakin ingin menghapus kategori ini?')">
 
-                        <tr>
-                            <td colspan="5" class="empty">
-                                Belum ada kategori material.
-                            </td>
-                        </tr>
+                                                @csrf
+                                                @method('DELETE')
 
-                    @endforelse
+                                                <button type="submit" class="btn-delete-category">
+                                                    Hapus
+                                                </button>
 
-                </tbody>
-            </table>
+                                            </form>
 
-        </div>
+                                        </div>
+                                    </td>
+                                </tr>
+
+                            @empty
+                                <tr>
+                                    <td colspan="5" class="empty-state">
+                                        Belum ada kategori material.
+                                    </td>
+                                </tr>
+                            @endforelse
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+        </main>
 
     </div>
 
-@include('partials.footer')
+    @include('partials.footer')
 
 </body>
 

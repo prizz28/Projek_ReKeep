@@ -459,3 +459,132 @@ tbody tr:last-child td {
         padding: 15px;
     }
 }
+
+/* Category Management */
+
+.btn-add-category {
+    display: inline-block;
+    background: var(--primary);
+    color: var(--white);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    transition: .2s ease;
+}
+
+.btn-add-category:hover {
+    background: var(--primary-dark);
+}
+
+.category-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.btn-edit-category,
+.btn-delete-category {
+    display: inline-block;
+    border: none;
+    border-radius: 7px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-edit-category {
+    background: #FFF3D5;
+    color: #8A6500;
+}
+
+.btn-delete-category {
+    background: #FCE8E8;
+    color: #C0392B;
+}
+
+.btn-edit-category:hover {
+    background: #FFE6A8;
+}
+
+.btn-delete-category:hover {
+    background: #F7D4D4;
+}
+
+@media (max-width: 600px) {
+    .category-actions {
+        flex-wrap: wrap;
+    }
+
+    .card-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+/* =========================================
+   FOOTER ADMIN - MENGIKUTI MATERIAL PENGGUNA
+========================================= */
+
+footer.footer.footer-admin {
+    display: block;
+    width: 100%;
+    min-height: auto;
+    margin: 30px 0 0;
+    padding: 40px 0;
+    background-color: #103B27 !important;
+    color: #FFFFFF;
+    box-sizing: border-box;
+}
+
+footer.footer.footer-admin .footer-content {
+    width: 90%;
+    max-width: 1180px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+/* Logo */
+footer.footer.footer-admin .footer-logo {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    margin: 0;
+    color: #FFFFFF !important;
+    font-size: 25px;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+footer.footer.footer-admin .footer-logo .logo-icon {
+    color: #269B55 !important;
+    font-size: 30px;
+}
+
+/* Deskripsi */
+footer.footer.footer-admin .footer-content p {
+    margin: 0;
+    color: #D2E5D7 !important;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+/* Copyright */
+footer.footer.footer-admin .footer-content > span {
+    color: #B9D1BF !important;
+    font-size: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    footer.footer.footer-admin .footer-content {
+        flex-direction: column;
+        text-align: center;
+    }
+}

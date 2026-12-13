@@ -1,5 +1,5 @@
 
-<footer class="footer">
+<footer class="footer {{ auth()->check() && auth()->user()->role === 'admin' ? 'footer-admin' : '' }}">
     <div class="container footer-content">
 
         <a href="{{ auth()->check()
