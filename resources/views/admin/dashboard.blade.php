@@ -12,7 +12,7 @@
 
 <body>
 
-    <div class="dashboard-layout">
+    <div class="dashboard-layout" id="dashboard-top">
 
         <!-- SIDEBAR -->
         <aside class="sidebar">
@@ -26,7 +26,7 @@
 
             <nav class="nav-menu">
 
-                <a href="{{ route('admin.dashboard') }}" class="nav-link active">
+                <a href="{{ route('admin.dashboard') }}#dashboard-top" class="nav-link active">
                     <span class="nav-icon">▦</span>
                     <span class="nav-text">Dashboard</span>
                 </a>
@@ -36,7 +36,7 @@
                     <span class="nav-text">Kategori</span>
                 </a>
 
-                <a href="{{ route('materials.index') }}" class="nav-link">
+                <a href="{{ route('admin.dashboard') }}#latest-materials" class="nav-link">
                     <span class="nav-icon">♻</span>
                     <span class="nav-text">Material</span>
                 </a>
@@ -186,7 +186,7 @@
 
 
             <!-- REQUEST STATISTICS -->
-            <section class="content-card" id="latest-requests">
+            <section class="content-card">
 
                 <div class="card-heading">
                     <h3>Total Permintaan Material</h3>
@@ -204,7 +204,7 @@
 
 
             <!-- LATEST MATERIALS -->
-            <section class="content-card">
+            <section class="content-card" id="latest-materials">
 
                 <div class="card-heading">
 
@@ -290,7 +290,7 @@
 
 
             <!-- LATEST REQUESTS -->
-            <section class="content-card">
+            <section class="content-card" id="latest-requests">
 
                 <div class="card-heading">
 
