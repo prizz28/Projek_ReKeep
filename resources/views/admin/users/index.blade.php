@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -5,244 +6,330 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Manajemen Pengguna - ReKeep</title>
+    <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 
     <style>
-        * {
-            box-sizing: border-box;
+        /* Manajemen Pengguna */
+        .user-table {
+            min-width: 850px;
         }
 
-        body {
-            margin: 0;
-            padding: 30px;
-            font-family: Arial, sans-serif;
-            background: #f3f7f4;
-            color: #263c32;
+        .user-table th,
+        .user-table td {
+            white-space: nowrap;
         }
 
-        .container {
-            max-width: 1200px;
-            margin: auto;
-        }
-
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 25px;
-            flex-wrap: wrap;
-            gap: 12px;
-        }
-
-        h1 {
-            margin: 0 0 8px;
-        }
-
-        .subtitle {
-            color: #75877d;
-        }
-
-        .back {
-            color: #24764e;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .card {
-            background: white;
-            padding: 24px;
-            border-radius: 14px;
-            border: 1px solid #e2ebe5;
-            overflow-x: auto;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            min-width: 750px;
-        }
-
-        th,
-        td {
-            padding: 15px;
-            text-align: left;
-            border-bottom: 1px solid #edf1ee;
-        }
-
-        th {
-            color: #648072;
-            font-size: 13px;
-        }
-
-        .btn {
-            display: inline-block;
-            padding: 8px 13px;
-            border-radius: 7px;
-            text-decoration: none;
-            border: none;
-            cursor: pointer;
-            font-size: 13px;
-        }
-
-        .edit {
-            background: #e6f2e9;
-            color: #24764e;
-        }
-
-        .delete {
-            background: #fdeaea;
-            color: #c03939;
-        }
-
-        .alert {
-            padding: 13px;
-            border-radius: 8px;
-            margin-bottom: 18px;
-        }
-
-        .success {
-            background: #e4f5e9;
-            color: #24764e;
-        }
-
-        .error {
-            background: #fdeaea;
-            color: #c03939;
+        .user-name {
+            color: var(--primary-dark);
+            font-weight: 800;
         }
 
         .role {
-            padding: 5px 10px;
+            display: inline-block;
+            padding: 6px 11px;
             border-radius: 20px;
-            font-size: 12px;
-            background: #edf2ee;
+            background: var(--primary-light);
+            color: var(--primary-dark);
+            font-size: 11px;
+            font-weight: 800;
         }
 
-        .pagination {
-            margin-top: 20px;
-        }
-
-        .actions {
+        .user-actions {
             display: flex;
-            gap: 7px;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .user-btn {
+            display: inline-block;
+            padding: 8px 13px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            font-family: inherit;
+            font-size: 11px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: .2s ease;
+        }
+
+        .user-btn-edit {
+            background: #FFF3D5;
+            color: #8A6500;
+        }
+
+        .user-btn-edit:hover {
+            background: #FFE6A8;
+        }
+
+        .user-btn-delete {
+            background: #FCE8E8;
+            color: #C0392B;
+        }
+
+        .user-btn-delete:hover {
+            background: #F7D4D4;
+        }
+
+        .user-alert {
+            padding: 13px 16px;
+            border-radius: 9px;
+            margin-bottom: 18px;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .user-alert-success {
+            background: #E5F5E9;
+            color: #328052;
+        }
+
+        .user-alert-error {
+            background: #FCE8E8;
+            color: #C34D4D;
+        }
+
+        .user-pagination {
+            margin-top: 22px;
+        }
+
+        .user-count {
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        @media (max-width: 600px) {
+            .user-actions {
+                flex-wrap: wrap;
+            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="container">
+    <div class="dashboard-layout">
 
-        <div class="header">
-            <div>
-                <h1>Manajemen Pengguna</h1>
-                <p class="subtitle">
-                    Kelola seluruh akun pengguna ReKeep.
-                </p>
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">R</div>
+                <span class="brand-name">ReKeep</span>
             </div>
 
-            <a href="{{ route('admin.dashboard') }}" class="back">
-                ← Kembali ke Dashboard
-            </a>
-        </div>
+            <div class="menu-label">MENU UTAMA</div>
 
-        @if(session('success'))
-            <div class="alert success">
-                {{ session('success') }}
-            </div>
-        @endif
+            <nav class="nav-menu">
 
-        @if(session('error'))
-            <div class="alert error">
-                {{ session('error') }}
-            </div>
-        @endif
+                <a href="{{ route('admin.dashboard') }}" class="nav-link">
+                    <span class="nav-icon">▦</span>
+                    <span class="nav-text">Dashboard</span>
+                </a>
 
-        <div class="card">
+                <a href="{{ route('admin.categories.index') }}" class="nav-link">
+                    <span class="nav-icon">▤</span>
+                    <span class="nav-text">Kategori</span>
+                </a>
 
-            <h3>Daftar Pengguna ({{ $users->total() }})</h3>
+                <a href="{{ route('materials.index') }}" class="nav-link">
+                    <span class="nav-icon">♻</span>
+                    <span class="nav-text">Material</span>
+                </a>
 
-            <table>
-                <thead>
-                    <tr>
-                        <th>No.</th>
-                        <th>Nama</th>
-                        <th>Email</th>
-                        <th>No. HP</th>
-                        <th>Role</th>
-                        <th>Tanggal Daftar</th>
-                        <th>Aksi</th>
-                    </tr>
-                </thead>
+                <a href="{{ route('admin.dashboard') }}#latest-requests" class="nav-link">
+                    <span class="nav-icon">♧</span>
+                    <span class="nav-text">Permintaan</span>
+                </a>
 
-                <tbody>
+                <a href="{{ route('admin.users.index') }}" class="nav-link active">
+                    <span class="nav-icon">♙</span>
+                    <span class="nav-text">Pengguna</span>
+                </a>
 
-                    @forelse($users as $index => $user)
-                        <tr>
-                            <td>{{ $users->firstItem() + $index }}</td>
+            </nav>
 
-                            <td>
-                                <strong>{{ $user->name }}</strong>
-                            </td>
+            <div class="sidebar-bottom">
 
-                            <td>{{ $user->email }}</td>
+                <div class="admin-profile">
 
-                            <td>{{ $user->phone ?? '-' }}</td>
+                    <div class="profile-avatar">
+                        {{ strtoupper(substr(auth()->user()->name, 0, 1)) }}
+                    </div>
 
-                            <td>
-                                <span class="role">
-                                    {{ ucfirst($user->role) }}
-                                </span>
-                            </td>
+                    <div class="profile-info">
+                        <strong>{{ auth()->user()->name }}</strong>
+                        <span>Administrator</span>
+                    </div>
 
-                            <td>
-                                {{ $user->created_at->format('d/m/Y') }}
-                            </td>
+                </div>
 
-                            <td>
-                                <div class="actions">
+                <form action="{{ route('logout') }}" method="POST">
+                    @csrf
 
-                                    <a href="{{ route('admin.users.edit', $user) }}" class="btn edit">
-                                        Edit
-                                    </a>
+                    <button type="submit" class="nav-link"
+                        style="width:100%; background:none; border:0; cursor:pointer; text-align:left;">
+                        <span class="nav-icon">↪</span>
+                        <span class="nav-text">Logout</span>
+                    </button>
+                </form>
 
-                                    @if($user->id !== auth()->id())
-                                        <form action="{{ route('admin.users.destroy', $user) }}" method="POST"
-                                            onsubmit="return confirm('Yakin ingin menghapus pengguna ini?')">
-
-                                            @csrf
-                                            @method('DELETE')
-
-                                            <button type="submit" class="btn delete">
-                                                Hapus
-                                            </button>
-                                        </form>
-                                    @else
-                                        <span class="role">Akun Anda</span>
-                                    @endif
-
-                                </div>
-                            </td>
-                        </tr>
-
-                    @empty
-                        <tr>
-                            <td colspan="7" style="text-align:center;">
-                                Belum ada pengguna.
-                            </td>
-                        </tr>
-                    @endforelse
-
-                </tbody>
-            </table>
-
-            <div class="pagination">
-                {{ $users->links() }}
             </div>
 
-        </div>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="topbar">
+
+                <div>
+                    <h1 class="page-title">Manajemen Pengguna</h1>
+
+                    <p class="page-subtitle">
+                        Kelola seluruh akun pengguna ReKeep.
+                    </p>
+                </div>
+
+                <div class="admin-badge">
+                    ADMIN PANEL
+                </div>
+
+            </header>
+
+            <!-- NOTIFIKASI -->
+            @if(session('success'))
+                <div class="user-alert user-alert-success">
+                    {{ session('success') }}
+                </div>
+            @endif
+
+            @if(session('error'))
+                <div class="user-alert user-alert-error">
+                    {{ session('error') }}
+                </div>
+            @endif
+
+            <!-- DAFTAR PENGGUNA -->
+            <section class="content-card">
+
+                <div class="card-heading">
+                    <h3>Daftar Pengguna</h3>
+
+                    <span class="view-link">
+                        Total {{ number_format($users->total()) }} Pengguna
+                    </span>
+                </div>
+
+                <div class="table-wrapper">
+
+                    <table class="user-table">
+
+                        <thead>
+                            <tr>
+                                <th>No.</th>
+                                <th>Nama</th>
+                                <th>Email</th>
+                                <th>No. HP</th>
+                                <th>Role</th>
+                                <th>Tanggal Daftar</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @forelse($users as $index => $user)
+
+                                <tr>
+
+                                    <td>
+                                        {{ $users->firstItem() + $index }}
+                                    </td>
+
+                                    <td>
+                                        <strong class="user-name">
+                                            {{ $user->name }}
+                                        </strong>
+                                    </td>
+
+                                    <td>{{ $user->email }}</td>
+
+                                    <td>{{ $user->phone ?? '-' }}</td>
+
+                                    <td>
+                                        <span class="role">
+                                            {{ ucfirst($user->role) }}
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        {{ $user->created_at->format('d/m/Y') }}
+                                    </td>
+
+                                    <td>
+                                        <div class="user-actions">
+
+                                            <a href="{{ route('admin.users.edit', $user) }}"
+                                                class="user-btn user-btn-edit">
+                                                Edit
+                                            </a>
+
+                                            @if($user->id !== auth()->id())
+
+                                                <form action="{{ route('admin.users.destroy', $user) }}"
+                                                    method="POST"
+                                                    onsubmit="return confirm('Yakin ingin menghapus pengguna ini?')">
+
+                                                    @csrf
+                                                    @method('DELETE')
+
+                                                    <button type="submit"
+                                                        class="user-btn user-btn-delete">
+                                                        Hapus
+                                                    </button>
+
+                                                </form>
+
+                                            @else
+
+                                                <span class="role">Akun Anda</span>
+
+                                            @endif
+
+                                        </div>
+                                    </td>
+
+                                </tr>
+
+                            @empty
+
+                                <tr>
+                                    <td colspan="7" class="empty-state">
+                                        Belum ada pengguna.
+                                    </td>
+                                </tr>
+
+                            @endforelse
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <div class="user-pagination">
+                    {{ $users->links() }}
+                </div>
+
+            </section>
+
+        </main>
 
     </div>
 
-@include('partials.footer')
+    @include('partials.footer')
 
 </body>
 

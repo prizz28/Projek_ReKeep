@@ -143,10 +143,84 @@
                 text-align: center;
             }
         }
+
+        /* Footer Admin */
+        body.admin-page footer.footer.footer-admin {
+            display: block;
+            width: 100%;
+            min-height: auto;
+            margin: 30px 0 0;
+            padding: 40px 0;
+            background-color: #103B27 !important;
+            color: #FFFFFF;
+            box-sizing: border-box;
+        }
+
+        body.admin-page footer.footer.footer-admin .footer-content {
+            width: 90%;
+            max-width: 1180px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        body.admin-page footer.footer.footer-admin .footer-logo {
+            display: flex;
+            align-items: center;
+            gap: 9px;
+            margin: 0;
+            color: #FFFFFF !important;
+            font-size: 25px;
+            font-weight: 700;
+            text-decoration: none;
+        }
+
+        body.admin-page footer.footer.footer-admin .footer-logo .logo-icon {
+            color: #269B55 !important;
+            font-size: 30px;
+        }
+
+        body.admin-page footer.footer.footer-admin .footer-content p {
+            margin: 0;
+            color: #D2E5D7 !important;
+            font-size: 12px;
+            line-height: 1.6;
+        }
+
+        body.admin-page footer.footer.footer-admin .footer-content > span {
+            color: #B9D1BF !important;
+            font-size: 10px;
+        }
+
+        @media (max-width: 768px) {
+            body.admin-page footer.footer.footer-admin .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+
+        body.admin-page {
+            padding: 35px 0 0;
+        }
+
+        body.admin-page .container {
+            width: 90%;
+            max-width: 650px;
+            margin: 0 auto;
+        }
+
+        @media (max-width: 500px) {
+            body.admin-page {
+                padding: 20px 0 0;
+            }
+        }
     </style>
 </head>
 
-<body>
+<body class="admin-page">
 
     <div class="container">
         <div class="card">

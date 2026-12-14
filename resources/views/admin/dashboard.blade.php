@@ -236,6 +236,11 @@
 
                                 @php
                                     $materialStatus = strtolower($material->status);
+                                   $materialStatusLabel = [
+                                        'available' => 'Tersedia',
+                                        'reserved' => 'Dipesan',
+                                        'unavailable' => 'Tidak Tersedia',
+                                    ][$materialStatus] ?? ucfirst($materialStatus); 
                                 @endphp
 
                                 <tr>
@@ -253,13 +258,13 @@
                                     </td>
 
                                     <td>
-                                        {{ $material->quantity }}
+                                        {{ number_format((float) $material->quantity, 0, ',', '.') }}
                                         {{ $material->unit }}
                                     </td>
 
                                     <td>
                                         <span class="status status-{{ $materialStatus }}">
-                                            {{ ucfirst($materialStatus) }}
+                                            {{ $materialStatusLabel  }}
                                         </span>
                                     </td>
 
@@ -317,6 +322,15 @@
 
                                 @php
                                     $requestStatus = strtolower($request->status);
+
+                                    $requestStatusLabel = [
+                                        'pending' => 'Menunggu',
+                                        'approved' => 'Disetujui',
+                                        'rejected' => 'Ditolak',
+                                        'completed' => 'Selesai',
+                                        'accepted' => 'Diterima',
+                                        'cancelled' => 'Dibatalkan',
+                                    ][$requestStatus] ?? ucfirst($requestStatus);
                                 @endphp
 
                                 <tr>
@@ -330,12 +344,12 @@
                                     </td>
 
                                     <td>
-                                        {{ $request->quantity }}
+                                        {{ number_format((float) $request->quantity, 0, ',', '.') }}
                                     </td>
 
                                     <td>
                                         <span class="status status-{{ $requestStatus }}">
-                                            {{ ucfirst($requestStatus) }}
+                                            {{ $requestStatusLabel }}
                                         </span>
                                     </td>
 
