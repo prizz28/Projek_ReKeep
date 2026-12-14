@@ -122,13 +122,14 @@
             </section>
 
 
+            
             <!-- STATISTICS -->
             <h2 class="section-heading">Statistik ReKeep</h2>
 
             <section class="stats-grid">
 
+                <!-- TOTAL PENGGUNA -->
                 <div class="stat-card">
-
                     <div class="stat-top">
                         <span class="stat-label">Total Pengguna</span>
                         <div class="stat-icon icon-blue">♙</div>
@@ -137,12 +138,10 @@
                     <div class="stat-number">
                         {{ number_format($totalUsers) }}
                     </div>
-
                 </div>
 
-
+                <!-- TOTAL KATEGORI -->
                 <div class="stat-card">
-
                     <div class="stat-top">
                         <span class="stat-label">Total Kategori</span>
                         <div class="stat-icon icon-yellow">▤</div>
@@ -151,12 +150,10 @@
                     <div class="stat-number">
                         {{ number_format($totalCategories) }}
                     </div>
-
                 </div>
 
-
+                <!-- TOTAL MATERIAL -->
                 <div class="stat-card">
-
                     <div class="stat-top">
                         <span class="stat-label">Total Material</span>
                         <div class="stat-icon icon-green">♻</div>
@@ -165,12 +162,10 @@
                     <div class="stat-number">
                         {{ number_format($totalMaterials) }}
                     </div>
-
                 </div>
 
-
+                <!-- MATERIAL TERSEDIA -->
                 <div class="stat-card">
-
                     <div class="stat-top">
                         <span class="stat-label">Material Tersedia</span>
                         <div class="stat-icon icon-red">✓</div>
@@ -179,29 +174,21 @@
                     <div class="stat-number">
                         {{ number_format($totalAvailableMaterials) }}
                     </div>
+                </div>
 
+                <!-- TOTAL PERMINTAAN -->
+                <div class="stat-card">
+                    <div class="stat-top">
+                        <span class="stat-label">Total Permintaan</span>
+                        <div class="stat-icon icon-blue">♧</div>
+                    </div>
+
+                    <div class="stat-number">
+                        {{ number_format($totalRequests) }}
+                    </div>
                 </div>
 
             </section>
-
-
-            <!-- REQUEST STATISTICS -->
-            <section class="content-card">
-
-                <div class="card-heading">
-                    <h3>Total Permintaan Material</h3>
-                </div>
-
-                <div class="stat-number">
-                    {{ number_format($totalRequests) }}
-                </div>
-
-                <p class="page-subtitle">
-                    Total seluruh permintaan material yang tercatat.
-                </p>
-
-            </section>
-
 
             <!-- LATEST MATERIALS -->
             <section class="content-card" id="latest-materials">

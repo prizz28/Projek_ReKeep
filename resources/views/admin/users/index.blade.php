@@ -132,7 +132,7 @@
                     <span class="nav-text">Kategori</span>
                 </a>
 
-                <a href="{{ route('materials.index') }}" class="nav-link">
+                <a href="{{ route('admin.dashboard') }}#latest-materials" class="nav-link">
                     <span class="nav-icon">♻</span>
                     <span class="nav-text">Material</span>
                 </a>
