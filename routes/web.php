@@ -10,6 +10,7 @@ use App\Http\Controllers\WantedPostController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\AppreciationController;
+use App\Http\Controllers\User\ProfileController;
 
 // ========================================
 // HALAMAN UTAMA
@@ -42,6 +43,17 @@ Route::middleware('guest')->group(function () {
 // ========================================
 Route::middleware('auth')->group(function () {
 
+    // Profil Pengguna
+    Route::get('/user/profile', [ProfileController::class, 'index'])
+        ->name('user.profile');
+
+    Route::put('/user/profile', [ProfileController::class, 'update'])
+        ->name('user.profile.update');
+
+    // PROFILE
+    Route::get('/profile', [UserDashboardController::class, 'profile'])
+        ->name('profile');
+
     // Dashboard User
     Route::get('/user/dashboard', [UserDashboardController::class, 'index'])
         ->name('user.dashboard');
@@ -64,7 +76,7 @@ Route::middleware('auth')->group(function () {
     // MATERIAL REQUESTS
     Route::get('/requests/create/{material}', [MaterialRequestController::class, 'create'])
         ->name('requests.create');
-    
+
     Route::post('/requests/{material}', [MaterialRequestController::class, 'store'])
         ->name('requests.store');
 
@@ -85,7 +97,7 @@ Route::middleware('auth')->group(function () {
 
     Route::patch('/requests/{request}/complete', [MaterialRequestController::class, 'complete'])
         ->name('requests.complete');
-    
+
     Route::patch('/requests/{request}/confirm-received', [MaterialRequestController::class, 'confirmReceived'])
         ->name('requests.confirmReceived');
 
@@ -94,7 +106,7 @@ Route::middleware('auth')->group(function () {
     // ========================================
     Route::resource('wanted-posts', WantedPostController::class)
         ->names('wanted-posts');
-    
+
     // ========================================
     // APPRECIATION - LEADERBOARD & BADGES
     // ========================================
@@ -103,7 +115,7 @@ Route::middleware('auth')->group(function () {
 
     Route::get('/my-badges', [AppreciationController::class, 'badges'])
         ->name('appreciation.badges');
-    
+
     // Logout
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
