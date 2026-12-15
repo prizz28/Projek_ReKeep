@@ -19,52 +19,37 @@
             {{-- BERANDA --}}
             @auth
                 <a href="{{ $homeUrl }}"
-                   class="{{ request()->routeIs('admin.dashboard', 'user.dashboard') ? 'active' : '' }}">
+                    class="{{ request()->routeIs('admin.dashboard', 'user.dashboard') ? 'active' : '' }}">
                     Beranda
                 </a>
             @else
-                <a href="/"
-                   class="{{ request()->is('/') ? 'active' : '' }}">
+                <a href="/" class="{{ request()->is('/') ? 'active' : '' }}">
                     Beranda
                 </a>
             @endauth
 
             {{-- MATERIAL --}}
-            <a href="{{ route('materials.index') }}"
-               class="{{ request()->routeIs('materials.*') ? 'active' : '' }}">
+            <a href="{{ route('materials.index') }}" class="{{ request()->routeIs('materials.*') ? 'active' : '' }}">
                 Material
             </a>
 
             {{-- WANTED POSTS --}}
             <a href="{{ route('wanted-posts.index') }}"
-               class="{{ request()->routeIs('wanted-posts.*') ? 'active' : '' }}">
+                class="{{ request()->routeIs('wanted-posts.*') ? 'active' : '' }}">
                 Wanted Posts
             </a>
 
             {{-- PERMINTAAN --}}
             @auth
-                <a href="{{ route('requests.history') }}"
-                   class="{{ request()->routeIs('requests.*') ? 'active' : '' }}">
+                <a href="{{ route('requests.history') }}" class="{{ request()->routeIs('requests.*') ? 'active' : '' }}">
                     Permintaan
-                </a>
-
-                {{-- PROFIL SAYA --}}
-                <a href="{{ route('user.profile') }}"
-                   class="{{ request()->routeIs('user.profile*') ? 'active' : '' }}">
-                    Profil Saya
                 </a>
             @endauth
 
             {{-- LEADERBOARD --}}
             <a href="{{ route('appreciation.leaderboard') }}"
-               class="{{ request()->routeIs('appreciation.leaderboard') ? 'active' : '' }}">
+                class="{{ request()->routeIs('appreciation.leaderboard') ? 'active' : '' }}">
                 Leaderboard
-            </a>
-
-            {{-- BADGE SAYA --}}
-            <a href="{{ route('appreciation.badges') }}"
-               class="{{ request()->routeIs('appreciation.badges') ? 'active' : '' }}">
-                Badge Saya
             </a>
 
         </nav>
