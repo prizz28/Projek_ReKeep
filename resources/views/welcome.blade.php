@@ -61,7 +61,7 @@
         }
 
         .logo span {
-            color: var(--green);
+            color: var(--dark-green);
         }
 
         .nav-actions {
@@ -100,16 +100,16 @@
         /* HERO */
         .hero {
             min-height: 590px;
-            padding: 90px 7%;
+            padding: 65px 7%;
             display: flex;
             align-items: center;
-            justify-content: space-between;
-            gap: 50px;
-            background: linear-gradient(135deg, #EAF7EC, #F9F9EF);
+            justify-content: center;
+            background: var(--cream);
         }
 
         .hero-content {
             max-width: 600px;
+            flex: 1;
         }
 
         .tagline {
@@ -127,15 +127,15 @@
             font-size: clamp(34px, 5vw, 54px);
             line-height: 1.2;
             margin-bottom: 22px;
-            color: var(--dark-green);
+            color: white;
         }
 
         .hero h1 span {
-            color: var(--green);
+            color: #FFC400;
         }
 
         .hero p {
-            color: var(--muted);
+            color: #E5F3E9;
             line-height: 1.9;
             font-size: 15px;
             margin-bottom: 30px;
@@ -184,11 +184,26 @@
         }
 
         .hero-visual p {
+            color: #35443A;
             margin: 8px 20px 0;
             text-align: center;
             font-size: 13px;
         }
 
+        .hero-card {
+            width: 100%;
+            max-width: 1180px;
+            min-height: 390px;
+            margin: 0 auto;
+            padding: 55px 60px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+            background: linear-gradient(115deg, #103B27, #269B55);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+        }
         /* FEATURES */
         .features {
             padding: 75px 7%;
@@ -308,9 +323,18 @@
             }
 
             .hero {
+                padding: 35px 5%;
+            }
+
+            .hero-card {
                 flex-direction: column;
                 text-align: center;
-                padding: 65px 6%;
+                padding: 40px 25px;
+                gap: 35px;
+            }
+
+            .hero-content {
+                max-width: 100%;
             }
 
             .hero p {
@@ -358,6 +382,8 @@
 
     <main>
         <section class="hero">
+            <div class="hero-card">
+
             <div class="hero-content">
                 <span class="tagline">♻ Mulai dari hal sederhana</span>
 
