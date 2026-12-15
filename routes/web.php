@@ -9,8 +9,9 @@ use App\Http\Controllers\MaterialRequestController;
 use App\Http\Controllers\WantedPostController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\User\DashboardController as UserDashboardController;
-use App\Http\Controllers\AppreciationController;
 use App\Http\Controllers\User\ProfileController;
+use App\Http\Controllers\AppreciationController;
+use App\Http\Controllers\BarterTransactionController;
 
 // ========================================
 // HALAMAN UTAMA
@@ -24,13 +25,11 @@ Route::get('/', function () {
 // ========================================
 Route::middleware('guest')->group(function () {
 
-    // Login
     Route::get('/login', [AuthController::class, 'showLogin'])
         ->name('login');
 
     Route::post('/login', [AuthController::class, 'login']);
 
-    // Register
     Route::get('/register', [AuthController::class, 'showRegister'])
         ->name('register');
 
@@ -43,24 +42,22 @@ Route::middleware('guest')->group(function () {
 // ========================================
 Route::middleware('auth')->group(function () {
 
-    // Profil Pengguna
+    // PROFIL PENGGUNA
     Route::get('/user/profile', [ProfileController::class, 'index'])
         ->name('user.profile');
 
     Route::put('/user/profile', [ProfileController::class, 'update'])
         ->name('user.profile.update');
 
-    // PROFILE
+    // PROFILE LAMA
     Route::get('/profile', [UserDashboardController::class, 'profile'])
         ->name('profile');
 
-    // Dashboard User
+    // DASHBOARD USER
     Route::get('/user/dashboard', [UserDashboardController::class, 'index'])
         ->name('user.dashboard');
 
-    // ========================================
-    // MATERIAL MANAGEMENT - CRUD + DETAIL
-    // ========================================
+    // MATERIAL MANAGEMENT
     Route::resource('materials', MaterialController::class)
         ->only([
             'index',
@@ -101,22 +98,42 @@ Route::middleware('auth')->group(function () {
     Route::patch('/requests/{request}/confirm-received', [MaterialRequestController::class, 'confirmReceived'])
         ->name('requests.confirmReceived');
 
-    // ========================================
-    // WANTED POSTS - CRUD + DETAIL
-    // ========================================
+    // WANTED POSTS
     Route::resource('wanted-posts', WantedPostController::class)
         ->names('wanted-posts');
 
-    // ========================================
     // APPRECIATION - LEADERBOARD & BADGES
-    // ========================================
     Route::get('/leaderboard', [AppreciationController::class, 'leaderboard'])
         ->name('appreciation.leaderboard');
 
     Route::get('/my-badges', [AppreciationController::class, 'badges'])
         ->name('appreciation.badges');
 
-    // Logout
+    // ========================================
+    // BARTER TRANSACTIONS
+    // ========================================
+    Route::get('/barter', [BarterTransactionController::class, 'index'])
+        ->name('barter.index');
+
+    Route::get('/barter/create/{material}', [BarterTransactionController::class, 'create'])
+        ->name('barter.create');
+
+    Route::post('/barter/{material}', [BarterTransactionController::class, 'store'])
+        ->name('barter.store');
+
+    Route::patch('/barter/{barter}/accept', [BarterTransactionController::class, 'accept'])
+        ->name('barter.accept');
+
+    Route::patch('/barter/{barter}/reject', [BarterTransactionController::class, 'reject'])
+        ->name('barter.reject');
+
+    Route::patch('/barter/{barter}/cancel', [BarterTransactionController::class, 'cancel'])
+        ->name('barter.cancel');
+
+    Route::patch('/barter/{barter}/complete', [BarterTransactionController::class, 'complete'])
+        ->name('barter.complete');
+
+    // LOGOUT
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
@@ -130,15 +147,12 @@ Route::middleware(['auth', 'admin'])
     ->name('admin.')
     ->group(function () {
 
-        // Dashboard Admin
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
 
-        // CRUD Kategori
         Route::resource('categories', CategoryController::class)
             ->except(['show']);
 
-        // Manajemen Pengguna
         Route::resource('users', UserController::class)
             ->only([
                 'index',
@@ -148,4 +162,3 @@ Route::middleware(['auth', 'admin'])
             ]);
 
     });
-

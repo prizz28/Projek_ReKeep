@@ -28,6 +28,19 @@
             ← Kembali ke Material
         </a>
 
+        {{-- Notifikasi --}}
+        @if(session('success'))
+            <div class="alert alert-success">
+                {{ session('success') }}
+            </div>
+        @endif
+
+        @if(session('error'))
+            <div class="alert alert-danger">
+                {{ session('error') }}
+            </div>
+        @endif
+
         <div class="detail-card">
 
             {{-- FOTO MATERIAL --}}
@@ -76,7 +89,7 @@
                     @elseif($material->method == 'barter')
 
                         <span class="method-barter">
-                            BARTER
+                            BARTER / TUKAR MATERIAL
                         </span>
 
                     @elseif($material->method == 'paid')
@@ -112,7 +125,8 @@
                         <span>Jumlah Material</span>
 
                         <strong>
-                            {{ rtrim(rtrim(number_format((float) $material->quantity, 2, '.', ''), '0'), '.') }} {{ $material->unit }}
+                            {{ rtrim(rtrim(number_format((float) $material->quantity, 2, '.', ''), '0'), '.') }}
+                            {{ $material->unit }}
                         </strong>
                     </div>
 
@@ -132,13 +146,14 @@
                         </strong>
                     </div>
 
+                    {{-- DESKRIPSI BARTER --}}
                     @if($material->method == 'barter')
 
                         <div class="information-item">
-                            <span>Deskripsi Barter</span>
+                            <span>Material yang Diinginkan untuk Ditukar</span>
 
                             <strong>
-                                {{ $material->barter_description ?? 'Tidak ada keterangan barter.' }}
+                                {{ $material->barter_description ?? 'Pemilik terbuka untuk pertukaran material.' }}
                             </strong>
                         </div>
 
@@ -168,6 +183,7 @@
 
                     @if($material->user_id == Auth::id())
 
+                        {{-- PEMILIK MATERIAL --}}
                         <div class="detail-actions">
 
                             <a
@@ -185,8 +201,10 @@
                                 @csrf
                                 @method('DELETE')
 
-                                <button type="submit"
-                                        class="btn-detail-delete">
+                                <button
+                                    type="submit"
+                                    class="btn-detail-delete"
+                                >
                                     🗑 Hapus Material
                                 </button>
                             </form>
@@ -195,19 +213,45 @@
 
                     @else
 
+                        {{-- PENGGUNA LAIN --}}
                         <div class="detail-actions">
+
                             @if($material->status === 'available' && $material->quantity > 0)
-                                <a
-                                    href="{{ route('requests.create', $material->id) }}"
-                                    class="btn-request"
-                                >
-                                    Ajukan Permintaan
-                                </a>
+
+                                @if($material->method === 'barter')
+
+                                    {{-- AJUKAN BARTER --}}
+                                    <a
+                                        href="{{ route('barter.create', $material->id) }}"
+                                        class="btn-request"
+                                    >
+                                        🔄 Ajukan Barter Material
+                                    </a>
+
+                                @else
+
+                                    {{-- AJUKAN PERMINTAAN BIASA --}}
+                                    <a
+                                        href="{{ route('requests.create', $material->id) }}"
+                                        class="btn-request"
+                                    >
+                                        Ajukan Permintaan
+                                    </a>
+
+                                @endif
+
                             @else
-                                <button type="button" class="btn-request" disabled>
+
+                                <button
+                                    type="button"
+                                    class="btn-request"
+                                    disabled
+                                >
                                     Material Tidak Tersedia
                                 </button>
+
                             @endif
+
                         </div>
 
                     @endif

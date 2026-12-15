@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Material;
 use App\Models\MaterialRequest;
+use App\Models\BarterTransaction;
 use Illuminate\Http\Request as HttpRequest;
 use Illuminate\Support\Facades\DB;
 
@@ -42,10 +43,7 @@ class MaterialRequestController extends Controller
             'Kamu tidak dapat meminta material milik sendiri.'
         );
 
-        $materialRequest = DB::transaction(function () use (
-            $material,
-            $validated
-        ) {
+        $materialRequest = DB::transaction(function () use ($material, $validated) {
             $lockedMaterial = Material::whereKey($material->id)
                 ->lockForUpdate()
                 ->firstOrFail();
@@ -101,7 +99,31 @@ class MaterialRequestController extends Controller
             ->latest()
             ->paginate(10);
 
-        return view('requests.history', compact('requests'));
+        // Penawaran barter yang masuk
+        $incomingBarters = BarterTransaction::with([
+            'sender',
+            'requestedMaterial',
+            'offeredMaterial',
+        ])
+            ->where('receiver_id', auth()->id())
+            ->latest()
+            ->get();
+
+        // Penawaran barter yang dikirim
+        $outgoingBarters = BarterTransaction::with([
+            'receiver',
+            'requestedMaterial',
+            'offeredMaterial',
+        ])
+            ->where('sender_id', auth()->id())
+            ->latest()
+            ->get();
+
+        return view('requests.history', compact(
+            'requests',
+            'incomingBarters',
+            'outgoingBarters'
+        ));
     }
 
     // APPROVE: Menyetujui permintaan dan mengurangi stok
