@@ -575,7 +575,7 @@ select {
     color: #D2E5D7;
 }
 
-.footer-content > span {
+.footer-content>span {
     font-size: 10px;
     color: #B9D1BF;
 }
@@ -844,6 +844,17 @@ select {
 .alert-error ul {
     padding-left: 20px;
     margin-top: 8px;
+}
+
+.profile-link {
+    text-decoration: none;
+    color: inherit;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.profile-link:hover {
+    color: #31864a;
 }
 
 @media (max-width: 600px) {

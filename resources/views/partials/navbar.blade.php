@@ -17,39 +17,36 @@
         <nav class="nav-menu">
 
             <a href="{{ $homeUrl }}"
-               class="{{ request()->routeIs('admin.dashboard', 'user.dashboard') ? 'active' : '' }}">
+                class="{{ request()->routeIs('admin.dashboard', 'user.dashboard') ? 'active' : '' }}">
                 Beranda
             </a>
 
-            <a href="{{ route('materials.index') }}"
-               class="{{ request()->routeIs('materials.*') ? 'active' : '' }}">
+            <a href="{{ route('materials.index') }}" class="{{ request()->routeIs('materials.*') ? 'active' : '' }}">
                 Material
             </a>
 
             <a href="{{ route('wanted-posts.index') }}"
-               class="{{ request()->routeIs('wanted-posts.*') ? 'active' : '' }}">
+                class="{{ request()->routeIs('wanted-posts.*') ? 'active' : '' }}">
                 Wanted Posts
             </a>
 
             @auth
-                <a href="{{ route('requests.history') }}"
-                   class="{{ request()->routeIs('requests.*') ? 'active' : '' }}">
+                <a href="{{ route('requests.history') }}" class="{{ request()->routeIs('requests.*') ? 'active' : '' }}">
                     Permintaan
                 </a>
 
-                <a href="{{ route('user.profile') }}"
-                   class="{{ request()->routeIs('user.profile*') ? 'active' : '' }}">
+                <a href="{{ route('user.profile') }}" class="{{ request()->routeIs('user.profile*') ? 'active' : '' }}">
                     Profil Saya
                 </a>
             @endauth
 
             <a href="{{ route('appreciation.leaderboard') }}"
-               class="{{ request()->routeIs('appreciation.leaderboard') ? 'active' : '' }}">
+                class="{{ request()->routeIs('appreciation.leaderboard') ? 'active' : '' }}">
                 Leaderboard
             </a>
 
             <a href="{{ route('appreciation.badges') }}"
-               class="{{ request()->routeIs('appreciation.badges') ? 'active' : '' }}">
+                class="{{ request()->routeIs('appreciation.badges') ? 'active' : '' }}">
                 Badge Saya
             </a>
 
@@ -57,7 +54,9 @@
 
         <div class="nav-user">
             @auth
-                <span class="user-name">{{ Auth::user()->name }}</span>
+                <a href="{{ route('user.profile') }}" class="user-name profile-link">
+                    {{ Auth::user()->name }}
+                </a>
 
                 <form action="{{ route('logout') }}" method="POST">
                     @csrf
