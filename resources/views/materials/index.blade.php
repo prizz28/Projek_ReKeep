@@ -19,7 +19,7 @@
 <main>
 
     {{-- HERO SECTION --}}
-    <section class="hero">
+    <section class="hero" data-aos="fade-up">
         <div class="container hero-content">
 
             <div class="hero-text">
@@ -194,7 +194,7 @@
 
                 @forelse($materials as $material)
 
-                    <article class="material-card">
+                    <article class="material-card" data-aos="zoom-in">
 
                         {{-- FOTO MATERIAL --}}
                         <div class="material-image">

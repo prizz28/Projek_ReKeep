@@ -89,7 +89,7 @@
 
     <div class="wanted-grid">
         @forelse($wantedPosts as $post)
-            <div class="wanted-card">
+            <div class="wanted-card" data-aos="fade-up">
 
                 <span class="category-label">
                     {{ $post->category->name ?? 'Tanpa Kategori' }}

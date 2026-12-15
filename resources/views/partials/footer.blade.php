@@ -1,3 +1,8 @@
+{{-- AOS CSS --}}
+<link
+    href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"
+    rel="stylesheet"
+>
 
 <footer class="footer {{ auth()->check() && auth()->user()->role === 'admin' ? 'footer-admin' : '' }}">
     <div class="container footer-content">
@@ -58,6 +63,19 @@
         });
     @endif
 </script>
+
+{{-- AOS JAVASCRIPT --}}
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+
+<script>
+    AOS.init({
+        duration: 800,
+        once: true,
+        offset: 100,
+        easing: 'ease-in-out'
+    });
+</script>
+
 </body>
 </html>
 

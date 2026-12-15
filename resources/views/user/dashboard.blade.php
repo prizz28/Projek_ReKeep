@@ -1,6 +1,6 @@
-
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -8,7 +8,8 @@
     <title>Dashboard | ReKeep</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/materials.css') }}">
 
@@ -179,6 +180,7 @@
         }
     </style>
 </head>
+
 <body>
 
     @include('partials.navbar')
@@ -186,7 +188,8 @@
     <main class="dashboard-section">
         <div class="container">
 
-            <section class="dashboard-hero">
+            {{-- HERO DASHBOARD --}}
+            <section class="dashboard-hero" data-aos="fade-up">
                 <div>
                     <span class="eyebrow">REUSE • RECYCLE • REKEEP</span>
 
@@ -215,6 +218,7 @@
                 <div class="dashboard-illustration">♻️</div>
             </section>
 
+            {{-- AKTIVITAS SAYA --}}
             <section>
                 <div class="dashboard-heading">
                     <h2>Aktivitas Saya</h2>
@@ -223,25 +227,25 @@
 
                 <div class="dashboard-stats">
 
-                    <div class="dashboard-stat">
+                    <div class="dashboard-stat" data-aos="zoom-in" data-aos-delay="0">
                         <div class="stat-icon">📦</div>
                         <h3>{{ $totalMaterials }}</h3>
                         <p>Material Saya</p>
                     </div>
 
-                    <div class="dashboard-stat">
+                    <div class="dashboard-stat" data-aos="zoom-in" data-aos-delay="100">
                         <div class="stat-icon">🔎</div>
                         <h3>{{ $totalWantedPosts }}</h3>
                         <p>Wanted Posts Saya</p>
                     </div>
 
-                    <div class="dashboard-stat">
+                    <div class="dashboard-stat" data-aos="zoom-in" data-aos-delay="200">
                         <div class="stat-icon">📨</div>
                         <h3>{{ $totalRequests }}</h3>
                         <p>Permintaan Diajukan</p>
                     </div>
 
-                    <div class="dashboard-stat">
+                    <div class="dashboard-stat" data-aos="zoom-in" data-aos-delay="300">
                         <div class="stat-icon">📥</div>
                         <h3>{{ $incomingRequests }}</h3>
                         <p>Permintaan Masuk</p>
@@ -250,6 +254,7 @@
                 </div>
             </section>
 
+            {{-- JELAJAHI REKEEP --}}
             <section>
                 <div class="dashboard-heading">
                     <h2>Jelajahi ReKeep</h2>
@@ -258,7 +263,9 @@
 
                 <div class="dashboard-links">
 
-                    <a href="{{ route('materials.index') }}" class="dashboard-link">
+                    {{-- MATERIAL --}}
+                    <a href="{{ route('materials.index') }}" class="dashboard-link" data-aos="fade-right">
+
                         <div class="stat-icon">♻️</div>
                         <h3>Material</h3>
                         <p>
@@ -268,7 +275,9 @@
                         <span>Lihat Material →</span>
                     </a>
 
-                    <a href="{{ route('wanted-posts.index') }}" class="dashboard-link">
+                    {{-- WANTED POSTS --}}
+                    <a href="{{ route('wanted-posts.index') }}" class="dashboard-link" data-aos="fade-left">
+
                         <div class="stat-icon">🔍</div>
                         <h3>Wanted Posts</h3>
                         <p>
@@ -278,7 +287,10 @@
                         <span>Lihat Wanted Posts →</span>
                     </a>
 
-                    <a href="{{ route('requests.history') }}" class="dashboard-link">
+                    {{-- RIWAYAT PERMINTAAN --}}
+                    <a href="{{ route('requests.history') }}" class="dashboard-link" data-aos="fade-right"
+                        data-aos-delay="100">
+
                         <div class="stat-icon">📋</div>
                         <h3>Riwayat Permintaan</h3>
                         <p>
@@ -288,7 +300,10 @@
                         <span>Lihat Riwayat →</span>
                     </a>
 
-                    <a href="{{ route('requests.incoming') }}" class="dashboard-link">
+                    {{-- PERMINTAAN MASUK --}}
+                    <a href="{{ route('requests.incoming') }}" class="dashboard-link" data-aos="fade-left"
+                        data-aos-delay="100">
+
                         <div class="stat-icon">📬</div>
                         <h3>Permintaan Masuk</h3>
                         <p>
@@ -307,4 +322,5 @@
     @include('partials.footer')
 
 </body>
+
 </html>
