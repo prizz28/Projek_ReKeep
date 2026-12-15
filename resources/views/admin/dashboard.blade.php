@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -86,7 +85,7 @@
                     <span class="nav-text">Pengguna</span>
                 </a>
 
-                <a href="{{ route('admin.reports.index') }}" class="nav-link active">
+                <a href="{{ route('admin.reports.index') }}" class="nav-link">
                     <span class="nav-icon">▧</span>
                     <span class="nav-text">Export Laporan</span>
                 </a>
@@ -122,7 +121,6 @@
 
         </aside>
 
-
         <!-- MAIN CONTENT -->
         <main class="main-content">
 
@@ -137,11 +135,9 @@
                     </p>
                 </div>
 
-                <!-- TOMBOL DOWNLOAD PDF -->
                 <div class="topbar-actions">
 
-                    <a href="{{ route('admin.reports.materials.pdf') }}"
-                        class="btn-download-pdf">
+                    <a href="{{ route('admin.reports.materials.pdf') }}" class="btn-download-pdf">
                         <span>📄</span>
                         <span>Download Laporan PDF</span>
                     </a>
@@ -149,10 +145,10 @@
                     <div class="admin-badge">
                         ADMIN PANEL
                     </div>
+
                 </div>
 
             </header>
-
 
             <!-- WELCOME -->
             <section class="welcome-card">
@@ -171,19 +167,6 @@
 
             </section>
 
-
-                <!-- TOMBOL DOWNLOAD PDF -->
-                <div class="topbar-actions">
-
-                    <a href="{{ route('admin.reports.materials.pdf') }}"
-                        class="btn-download-pdf">
-                        <span>📄</span>
-                        <span>Download Laporan PDF</span>
-                    </a>
-
-                    <div class="admin-badge">
-                        ADMIN PANEL
-                    </div>
             <!-- STATISTICS -->
             <h2 class="section-heading">Statistik ReKeep</h2>
 
@@ -251,7 +234,6 @@
 
             </section>
 
-
             <!-- LATEST MATERIALS -->
             <section class="content-card" id="latest-materials">
 
@@ -279,18 +261,7 @@
 
                                 @php
                                     $materialStatus = strtolower($material->status);
-                <!-- TOMBOL DOWNLOAD PDF -->
-                <div class="topbar-actions">
 
-                    <a href="{{ route('admin.reports.materials.pdf') }}"
-                        class="btn-download-pdf">
-                        <span>📄</span>
-                        <span>Download Laporan PDF</span>
-                    </a>
-
-                    <div class="admin-badge">
-                        ADMIN PANEL
-                    </div>
                                     $materialStatusLabel = [
                                         'available' => 'Tersedia',
                                         'reserved' => 'Dipesan',
@@ -342,7 +313,6 @@
                 </div>
 
             </section>
-
 
             <!-- LATEST REQUESTS -->
             <section class="content-card" id="latest-requests">
@@ -435,4 +405,3 @@
 </body>
 
 </html>
-F
