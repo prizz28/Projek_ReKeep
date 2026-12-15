@@ -95,6 +95,10 @@
             overflow-wrap: anywhere;
         }
 
+        .info-item.full-width {
+            grid-column: 1 / -1;
+        }
+
         .profile-form {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -336,7 +340,7 @@
                             <small>Transaksi Selesai</small>
                             <strong>{{ $totalTransactions }}</strong>
                         </div>
-                        <div class="info-item">
+                        <div class="info-item full-width">
                             <small>Total Poin</small>
                             <strong>{{ $totalPoints }} Poin</strong>
                         </div>
