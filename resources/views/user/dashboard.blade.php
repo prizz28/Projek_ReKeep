@@ -18,7 +18,7 @@
         }
 
         .dashboard-hero {
-            background: linear-gradient(120deg, #e7f5e9, #eef7fb);
+            background: linear-gradient(115deg, #103B27, #269B55);
             border-radius: 24px;
             padding: 55px;
             display: flex;
@@ -29,16 +29,20 @@
         }
 
         .dashboard-hero h1 {
-            color: var(--dark-green);
+            color: #FFFFFF;
             font-size: 38px;
             line-height: 1.3;
             margin: 15px 0;
         }
 
         .dashboard-hero p {
-            color: var(--muted);
+            color: #E5F3E9;
             max-width: 550px;
             line-height: 1.8;
+        }
+
+        .dashboard-hero .eyebrow {
+            color: #D2E5D7;
         }
 
         .dashboard-actions {
