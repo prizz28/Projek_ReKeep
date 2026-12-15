@@ -48,17 +48,21 @@
 
         .leaderboard-layout {
             display: grid;
-            grid-template-columns: 0.85fr 1.5fr;
+            grid-template-columns: 320px minmax(0, 1fr);
             gap: 25px;
-            align-items: stretch;
+            align-items: start;
+            width: 100%;
         }
 
         /* TOP CONTRIBUTOR */
 
         .top-contributor {
+            width: 100%;
+            max-width: 320px;
+            min-height: 0;
             background: white;
             border-radius: 22px;
-            padding: 30px 20px;
+            padding: 25px 20px;
             box-shadow: var(--shadow);
             border: 1px solid var(--border);
             text-align: center;
@@ -109,7 +113,7 @@
             width: 100%;
             background: #E7F5E9;
             padding: 15px;
-            margin-top: 25px;
+            margin-top: 20px;
             border-radius: 12px;
         }
 
@@ -143,8 +147,10 @@
             display: flex;
             align-items: center;
             gap: 15px;
+            width: 100%;
+            min-height: 100px;
             background: white;
-            padding: 16px;
+            padding: 18px;
             border-radius: 15px;
             border: 1px solid var(--border);
             box-shadow: var(--shadow);
@@ -256,19 +262,16 @@
         @media (max-width: 850px) {
             .leaderboard-layout {
                 grid-template-columns: 1fr;
+                justify-items: center;
             }
 
             .top-contributor {
-                max-width: 100%;
-                padding: 35px 20px;
-            }
-
-            .top-avatar {
-                width: 115px;
-                height: 115px;
+                max-width: 400px;
+                width: 100%;
             }
 
             .ranking-list {
+                width: 100%;
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
             }
@@ -333,6 +336,19 @@
             grid-template-columns: minmax(0, 500px);
             justify-content: center;
         }
+
+        /* RESPONSIVE SINGLE USER */
+        @media (max-width: 600px) {
+            .leaderboard-layout.single-user {
+                grid-template-columns: 320px;
+                justify-content: center;
+            }
+
+            .top-contributor {
+                width: 100%;
+                min-width: 0;
+            }
+        }
     </style>
 </head>
 
@@ -344,7 +360,7 @@
 
     <div class="page-heading">
         <span class="eyebrow">REUSE • RECYCLE • REKEEP</span>
-        <h1>🏆 Leaderboard ReKeep</h1>
+        <h1>Leaderboard ReKeep</h1>
         <p>
             Apresiasi untuk pengguna yang berkontribusi
             melalui transaksi material.
@@ -407,7 +423,7 @@
             {{-- RANKING LIST --}}
             <section class="ranking-list">
 
-                @foreach ($leaderboard->skip(1) as $index => $user)
+                @foreach ($leaderboard->skip(1)->values() as $index => $user)
 
                     <article class="ranking-card">
 
@@ -448,9 +464,6 @@
     @endif
 
     <div class="page-links">
-        <a href="{{ route('appreciation.badges') }}">
-            Lihat Badge Saya →
-        </a>
 
         <a href="{{ route('user.dashboard') }}">
             Kembali ke Dashboard
