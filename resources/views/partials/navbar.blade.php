@@ -35,9 +35,6 @@
                     Permintaan
                 </a>
 
-                <a href="{{ route('user.profile') }}" class="{{ request()->routeIs('user.profile*') ? 'active' : '' }}">
-                    Profil Saya
-                </a>
             @endauth
 
             <a href="{{ route('appreciation.leaderboard') }}"
