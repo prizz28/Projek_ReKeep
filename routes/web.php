@@ -13,6 +13,8 @@ use App\Http\Controllers\User\DashboardController as UserDashboardController;
 use App\Http\Controllers\User\ProfileController;
 use App\Http\Controllers\AppreciationController;
 use App\Http\Controllers\BarterTransactionController;
+use App\Http\Controllers\Admin\ExportController;
+
 
 // ========================================
 // HALAMAN UTAMA
@@ -151,6 +153,13 @@ Route::middleware(['auth', 'admin'])
         // DASHBOARD ADMIN
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
+
+        // EXPORT LAPORAN EXCEL
+        Route::get('/reports', [ExportController::class, 'index'])
+            ->name('reports.index');
+
+        Route::get('/reports/export', [ExportController::class, 'export'])
+            ->name('reports.export');
 
         // MANAJEMEN KATEGORI
         Route::resource('categories', CategoryController::class)

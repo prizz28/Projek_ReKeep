@@ -86,6 +86,11 @@
                     <span class="nav-text">Pengguna</span>
                 </a>
 
+                <a href="{{ route('admin.reports.index') }}" class="nav-link active">
+                    <span class="nav-icon">▧</span>
+                    <span class="nav-text">Export Laporan</span>
+                </a>
+
             </nav>
 
             <div class="sidebar-bottom">
@@ -144,7 +149,6 @@
                     <div class="admin-badge">
                         ADMIN PANEL
                     </div>
-
                 </div>
 
             </header>
@@ -168,6 +172,18 @@
             </section>
 
 
+                <!-- TOMBOL DOWNLOAD PDF -->
+                <div class="topbar-actions">
+
+                    <a href="{{ route('admin.reports.materials.pdf') }}"
+                        class="btn-download-pdf">
+                        <span>📄</span>
+                        <span>Download Laporan PDF</span>
+                    </a>
+
+                    <div class="admin-badge">
+                        ADMIN PANEL
+                    </div>
             <!-- STATISTICS -->
             <h2 class="section-heading">Statistik ReKeep</h2>
 
@@ -263,7 +279,18 @@
 
                                 @php
                                     $materialStatus = strtolower($material->status);
+                <!-- TOMBOL DOWNLOAD PDF -->
+                <div class="topbar-actions">
 
+                    <a href="{{ route('admin.reports.materials.pdf') }}"
+                        class="btn-download-pdf">
+                        <span>📄</span>
+                        <span>Download Laporan PDF</span>
+                    </a>
+
+                    <div class="admin-badge">
+                        ADMIN PANEL
+                    </div>
                                     $materialStatusLabel = [
                                         'available' => 'Tersedia',
                                         'reserved' => 'Dipesan',

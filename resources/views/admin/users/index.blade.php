@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 
@@ -147,6 +146,11 @@
                     <span class="nav-text">Pengguna</span>
                 </a>
 
+                <a href="{{ route('admin.reports.index') }}" class="nav-link active">
+                    <span class="nav-icon">▧</span>
+                    <span class="nav-text">Export Laporan</span>
+                </a>
+
             </nav>
 
             <div class="sidebar-bottom">
@@ -271,22 +275,19 @@
                                     <td>
                                         <div class="user-actions">
 
-                                            <a href="{{ route('admin.users.edit', $user) }}"
-                                                class="user-btn user-btn-edit">
+                                            <a href="{{ route('admin.users.edit', $user) }}" class="user-btn user-btn-edit">
                                                 Edit
                                             </a>
 
                                             @if($user->id !== auth()->id())
 
-                                                <form action="{{ route('admin.users.destroy', $user) }}"
-                                                    method="POST"
+                                                <form action="{{ route('admin.users.destroy', $user) }}" method="POST"
                                                     onsubmit="return confirm('Yakin ingin menghapus pengguna ini?')">
 
                                                     @csrf
                                                     @method('DELETE')
 
-                                                    <button type="submit"
-                                                        class="user-btn user-btn-delete">
+                                                    <button type="submit" class="user-btn user-btn-delete">
                                                         Hapus
                                                     </button>
 

@@ -7,7 +7,7 @@
     <title>Kelola Kategori - ReKeep</title>
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
 
-    <style>       
+    <style>
         * {
             box-sizing: border-box;
             margin: 0;
@@ -170,6 +170,11 @@
                 <a href="{{ route('admin.users.index') }}" class="nav-link">
                     <span class="nav-icon">♙</span>
                     <span class="nav-text">Pengguna</span>
+                </a>
+
+                <a href="{{ route('admin.reports.index') }}" class="nav-link active">
+                    <span class="nav-icon">▧</span>
+                    <span class="nav-text">Export Laporan</span>
                 </a>
 
             </nav>
