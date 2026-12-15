@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -7,7 +8,7 @@
     <title>Leaderboard | ReKeep</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap"
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
           rel="stylesheet">
 
     <link rel="stylesheet" href="{{ asset('css/materials.css') }}">
@@ -20,6 +21,7 @@
         }
 
         .appreciation-page {
+            width: 100%;
             max-width: 1000px;
             margin: 50px auto;
             padding: 0 20px;
@@ -28,171 +30,436 @@
 
         .page-heading {
             text-align: center;
-            margin-bottom: 35px;
+            margin-bottom: 40px;
         }
 
         .page-heading h1 {
             color: var(--dark-green);
-            font-size: 30px;
+            font-size: 32px;
             margin-bottom: 8px;
         }
 
         .page-heading p {
             color: var(--muted);
+            font-size: 14px;
         }
 
-        .leaderboard-card {
+        /* LEADERBOARD LAYOUT */
+
+        .leaderboard-layout {
+            display: grid;
+            grid-template-columns: 0.85fr 1.5fr;
+            gap: 25px;
+            align-items: stretch;
+        }
+
+        /* TOP CONTRIBUTOR */
+
+        .top-contributor {
             background: white;
-            border-radius: 16px;
-            padding: 25px;
+            border-radius: 22px;
+            padding: 30px 20px;
             box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
         }
 
-        .leaderboard-table {
-            width: 100%;
-            border-collapse: collapse;
+        .top-rank {
+            background: var(--yellow);
+            color: var(--dark-green);
+            padding: 10px 35px;
+            border-radius: 0 0 15px 15px;
+            font-weight: 700;
+            font-size: 14px;
+            margin-top: -30px;
+            margin-bottom: 25px;
         }
 
-        .leaderboard-table th,
-        .leaderboard-table td {
-            padding: 16px 12px;
-            text-align: left;
-            border-bottom: 1px solid var(--border);
+        .top-avatar {
+            width: 135px;
+            height: 135px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #E8F5EA;
+            margin-bottom: 15px;
         }
 
-        .leaderboard-table th {
+        .top-trophy {
+            font-size: 38px;
+            margin-bottom: 8px;
+        }
+
+        .top-contributor h2 {
+            color: var(--dark-green);
+            font-size: 22px;
+            margin-bottom: 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .top-contributor .subtitle {
             color: var(--muted);
             font-size: 13px;
         }
 
-        .leaderboard-table td {
-            font-size: 14px;
+        .top-points {
+            width: 100%;
+            background: #E7F5E9;
+            padding: 15px;
+            margin-top: 25px;
+            border-radius: 12px;
         }
 
-        .rank {
-            font-weight: 700;
+        .top-points strong {
+            display: block;
             color: var(--green);
+            font-size: 38px;
+            line-height: 1.3;
         }
 
-        .points {
-            font-weight: 700;
-            color: var(--green);
+        .top-points span {
+            color: var(--muted);
+            font-size: 13px;
         }
+
+        .top-transactions {
+            margin-top: 15px;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        /* RANKING LIST */
+
+        .ranking-list {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .ranking-card {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            background: white;
+            padding: 16px;
+            border-radius: 15px;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: .2s;
+            min-width: 0;
+        }
+
+        .ranking-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .ranking-number {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--dark-green);
+            min-width: 35px;
+            text-align: center;
+        }
+
+        .ranking-avatar {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #E8F5EA;
+            flex-shrink: 0;
+        }
+
+        .ranking-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .ranking-info h3 {
+            color: var(--dark-green);
+            font-size: 15px;
+            overflow-wrap: anywhere;
+        }
+
+        .ranking-info p {
+            color: var(--muted);
+            font-size: 11px;
+            margin-top: 4px;
+        }
+
+        .ranking-points {
+            background: var(--green);
+            color: white;
+            padding: 12px 15px;
+            border-radius: 10px;
+            text-align: center;
+            min-width: 95px;
+            flex-shrink: 0;
+        }
+
+        .ranking-points small {
+            display: block;
+            font-size: 10px;
+        }
+
+        .ranking-points strong {
+            font-size: 20px;
+        }
+
+        /* EMPTY STATE */
 
         .empty-state {
+            background: white;
+            border-radius: 18px;
+            padding: 50px 20px;
             text-align: center;
-            padding: 35px 10px;
+            box-shadow: var(--shadow);
             color: var(--muted);
         }
+
+        .empty-state h3 {
+            color: var(--dark-green);
+            margin-bottom: 10px;
+        }
+
+        .empty-icon {
+            font-size: 50px;
+            margin-bottom: 15px;
+        }
+
+        /* NAVIGATION */
 
         .page-links {
             display: flex;
             justify-content: center;
-            gap: 15px;
-            margin-top: 25px;
+            gap: 25px;
+            margin-top: 35px;
             flex-wrap: wrap;
         }
 
         .page-links a {
-            text-decoration: none;
             color: var(--green);
+            font-size: 13px;
             font-weight: 600;
+            text-decoration: none;
         }
 
-        @media (max-width: 600px) {
-            .leaderboard-card {
-                padding: 12px;
-                overflow-x: auto;
+        .page-links a:hover {
+            color: var(--dark-green);
+        }
+
+        /* TABLET */
+
+        @media (max-width: 850px) {
+            .leaderboard-layout {
+                grid-template-columns: 1fr;
             }
 
-            .leaderboard-table {
-                min-width: 500px;
+            .top-contributor {
+                max-width: 100%;
+                padding: 35px 20px;
+            }
+
+            .top-avatar {
+                width: 115px;
+                height: 115px;
+            }
+
+            .ranking-list {
+                display: grid;
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        /* MOBILE */
+
+        @media (max-width: 600px) {
+            .appreciation-page {
+                margin: 35px auto;
+                padding: 0 15px;
+            }
+
+            .page-heading {
+                margin-bottom: 25px;
             }
 
             .page-heading h1 {
-                font-size: 24px;
+                font-size: 25px;
             }
+
+            .page-heading p {
+                font-size: 12px;
+            }
+
+            .ranking-list {
+                grid-template-columns: 1fr;
+            }
+
+            .ranking-card {
+                padding: 13px 10px;
+                gap: 10px;
+            }
+
+            .ranking-avatar {
+                width: 48px;
+                height: 48px;
+            }
+
+            .ranking-info h3 {
+                font-size: 13px;
+            }
+
+            .ranking-points {
+                min-width: 75px;
+                padding: 10px 8px;
+            }
+
+            .ranking-points strong {
+                font-size: 17px;
+            }
+
+            .page-links {
+                flex-direction: column;
+                align-items: center;
+                gap: 15px;
+            }
+        }
+
+        /* Jika leaderboard hanya memiliki 1 pengguna */
+        .leaderboard-layout.single-user {
+            grid-template-columns: minmax(0, 500px);
+            justify-content: center;
         }
     </style>
 </head>
+
 <body>
 
-    @include('partials.navbar')
+@include('partials.navbar')
 
-    <main class="appreciation-page">
+<main class="appreciation-page">
 
-        <div class="page-heading">
-            <h1>🏆 Leaderboard ReKeep</h1>
+    <div class="page-heading">
+        <span class="eyebrow">REUSE • RECYCLE • REKEEP</span>
+        <h1>🏆 Leaderboard ReKeep</h1>
+        <p>
+            Apresiasi untuk pengguna yang berkontribusi
+            melalui transaksi material.
+        </p>
+    </div>
+
+    @if ($leaderboard->isEmpty())
+
+        <div class="empty-state">
+            <div class="empty-icon">🏆</div>
+            <h3>Belum ada peringkat</h3>
             <p>
-                Apresiasi untuk pengguna yang berkontribusi
-                melalui transaksi material.
+                Selesaikan transaksi pertamamu untuk mulai
+                mengumpulkan poin ReKeep.
             </p>
         </div>
 
-        <section class="leaderboard-card">
+    @else
 
-            @if ($leaderboard->isEmpty())
+        <div class="leaderboard-layout {{ $leaderboard->count() === 1 ? 'single-user' : '' }}">
 
-                <div class="empty-state">
-                    <h3>Belum ada peringkat</h3>
-                    <p>
-                        Selesaikan transaksi pertamamu untuk mulai
-                        mengumpulkan poin ReKeep.
-                    </p>
+            {{-- TOP CONTRIBUTOR --}}
+            @php
+                $topUser = $leaderboard->first();
+            @endphp
+
+            <section class="top-contributor">
+
+                <div class="top-rank">
+                    🥇 TOP CONTRIBUTOR
                 </div>
 
-            @else
+                <img
+                    src="{{ $topUser->avatar
+                        ? asset('storage/' . $topUser->avatar)
+                        : 'https://ui-avatars.com/api/?name=' . urlencode($topUser->name)
+                    }}"
+                    alt="Foto {{ $topUser->name }}"
+                    class="top-avatar"
+                >
 
-                <table class="leaderboard-table">
-                    <thead>
-                        <tr>
-                            <th>Peringkat</th>
-                            <th>Nama Pengguna</th>
-                            <th>Transaksi Selesai</th>
-                            <th>Total Poin</th>
-                        </tr>
-                    </thead>
+                <div class="top-trophy">🏆</div>
 
-                    <tbody>
-                        @foreach ($leaderboard as $index => $user)
-                            <tr>
-                                <td class="rank">
-                                    #{{ $index + 1 }}
-                                </td>
+                <h2>{{ $topUser->name }}</h2>
 
-                                <td>
-                                    {{ $user->name }}
-                                </td>
+                <p class="subtitle">Kontributor Terbaik ReKeep</p>
 
-                                <td>
-                                    {{ $user->completed_transactions }}
-                                </td>
+                <div class="top-points">
+                    <strong>{{ number_format($topUser->points) }}</strong>
+                    <span>Total Poin</span>
+                </div>
 
-                                <td class="points">
-                                    {{ $user->points }} poin
-                                </td>
-                            </tr>
-                        @endforeach
-                    </tbody>
-                </table>
+                <div class="top-transactions">
+                    📦 {{ $topUser->completed_transactions }}
+                    Transaksi Selesai
+                </div>
 
-            @endif
+            </section>
 
-        </section>
+            {{-- RANKING LIST --}}
+            <section class="ranking-list">
 
-        <div class="page-links">
-            <a href="{{ route('appreciation.badges') }}">
-                Lihat Badge Saya →
-            </a>
+                @foreach ($leaderboard->skip(1) as $index => $user)
 
-            <a href="{{ route('user.dashboard') }}">
-                Kembali ke Dashboard
-            </a>
+                    <article class="ranking-card">
+
+                        <div class="ranking-number">
+                            #{{ $index + 2 }}
+                        </div>
+
+                        <img
+                            src="{{ $user->avatar
+                                ? asset('storage/' . $user->avatar)
+                                : 'https://ui-avatars.com/api/?name=' . urlencode($user->name)
+                            }}"
+                            alt="Foto {{ $user->name }}"
+                            class="ranking-avatar"
+                        >
+
+                        <div class="ranking-info">
+                            <h3>{{ $user->name }}</h3>
+                            <p>
+                                📦 {{ $user->completed_transactions }}
+                                Transaksi selesai
+                            </p>
+                        </div>
+
+                        <div class="ranking-points">
+                            <small>POINTS</small>
+                            <strong>{{ number_format($user->points) }}</strong>
+                        </div>
+
+                    </article>
+
+                @endforeach
+
+            </section>
+
         </div>
 
-    </main>
+    @endif
 
-    @include('partials.footer')
+    <div class="page-links">
+        <a href="{{ route('appreciation.badges') }}">
+            Lihat Badge Saya →
+        </a>
+
+        <a href="{{ route('user.dashboard') }}">
+            Kembali ke Dashboard
+        </a>
+    </div>
+
+</main>
+
+@include('partials.footer')
 
 </body>
 </html>

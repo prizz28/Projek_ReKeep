@@ -20,14 +20,22 @@ class AppreciationController extends Controller
                 )->where('material_requests.status', '=', 'completed');
             })
             ->where('users.role', 'user')
-            ->select('users.id', 'users.name')
+            ->select(
+                'users.id',
+                'users.name',
+                'users.avatar'
+            )
             ->selectRaw(
                 'COUNT(material_requests.id) as completed_transactions'
             )
             ->selectRaw(
                 'COUNT(material_requests.id) * 10 as points'
             )
-            ->groupBy('users.id', 'users.name')
+            ->groupBy(
+                'users.id',
+                'users.name',
+                'users.avatar'
+            )
             ->havingRaw('COUNT(material_requests.id) > 0')
             ->orderByDesc('points')
             ->orderBy('users.name')
