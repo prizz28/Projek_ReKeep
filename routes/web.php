@@ -4,6 +4,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\ReportController;
 use App\Http\Controllers\MaterialController;
 use App\Http\Controllers\MaterialRequestController;
 use App\Http\Controllers\WantedPostController;
@@ -147,12 +148,15 @@ Route::middleware(['auth', 'admin'])
     ->name('admin.')
     ->group(function () {
 
+        // DASHBOARD ADMIN
         Route::get('/dashboard', [DashboardController::class, 'index'])
             ->name('dashboard');
 
+        // MANAJEMEN KATEGORI
         Route::resource('categories', CategoryController::class)
             ->except(['show']);
 
+        // MANAJEMEN PENGGUNA
         Route::resource('users', UserController::class)
             ->only([
                 'index',
@@ -160,5 +164,11 @@ Route::middleware(['auth', 'admin'])
                 'update',
                 'destroy'
             ]);
+
+        // ========================================
+        // LAPORAN PDF
+        // ========================================
+        Route::get('/reports/materials/pdf', [ReportController::class, 'materials'])
+            ->name('reports.materials.pdf');
 
     });

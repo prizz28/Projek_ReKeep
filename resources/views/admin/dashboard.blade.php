@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="id">
 
@@ -8,6 +9,40 @@
     <title>Admin Dashboard - ReKeep</title>
 
     <link rel="stylesheet" href="{{ asset('css/admin.css') }}">
+
+    <style>
+        .topbar-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-download-pdf {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 11px 18px;
+            background: #198754;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: background 0.2s ease;
+        }
+
+        .btn-download-pdf:hover {
+            background: #146c43;
+        }
+
+        @media (max-width: 600px) {
+            .topbar-actions {
+                margin-top: 15px;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -97,8 +132,19 @@
                     </p>
                 </div>
 
-                <div class="admin-badge">
-                    ADMIN PANEL
+                <!-- TOMBOL DOWNLOAD PDF -->
+                <div class="topbar-actions">
+
+                    <a href="{{ route('admin.reports.materials.pdf') }}"
+                        class="btn-download-pdf">
+                        <span>📄</span>
+                        <span>Download Laporan PDF</span>
+                    </a>
+
+                    <div class="admin-badge">
+                        ADMIN PANEL
+                    </div>
+
                 </div>
 
             </header>
@@ -122,7 +168,6 @@
             </section>
 
 
-            
             <!-- STATISTICS -->
             <h2 class="section-heading">Statistik ReKeep</h2>
 
@@ -190,6 +235,7 @@
 
             </section>
 
+
             <!-- LATEST MATERIALS -->
             <section class="content-card" id="latest-materials">
 
@@ -217,11 +263,12 @@
 
                                 @php
                                     $materialStatus = strtolower($material->status);
-                                   $materialStatusLabel = [
+
+                                    $materialStatusLabel = [
                                         'available' => 'Tersedia',
                                         'reserved' => 'Dipesan',
                                         'unavailable' => 'Tidak Tersedia',
-                                    ][$materialStatus] ?? ucfirst($materialStatus); 
+                                    ][$materialStatus] ?? ucfirst($materialStatus);
                                 @endphp
 
                                 <tr>
@@ -245,7 +292,7 @@
 
                                     <td>
                                         <span class="status status-{{ $materialStatus }}">
-                                            {{ $materialStatusLabel  }}
+                                            {{ $materialStatusLabel }}
                                         </span>
                                     </td>
 
@@ -355,9 +402,10 @@
         </main>
 
     </div>
-    
-@include('partials.footer')
+
+    @include('partials.footer')
 
 </body>
 
 </html>
+F
