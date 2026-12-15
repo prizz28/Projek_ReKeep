@@ -22,3 +22,42 @@
 
     </div>
 </footer>
+
+
+{{-- SWEETALERT2 --}}
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+<script>
+    // Notifikasi berhasil
+    @if(session('success'))
+        Swal.fire({
+            icon: 'success',
+            title: 'Berhasil!',
+            text: @json(session('success')),
+            confirmButtonColor: '#269B55'
+        });
+    @endif
+
+    // Notifikasi gagal
+    @if(session('error'))
+        Swal.fire({
+            icon: 'error',
+            title: 'Terjadi Kesalahan!',
+            text: @json(session('error')),
+            confirmButtonColor: '#269B55'
+        });
+    @endif
+
+    // Notifikasi validasi
+    @if($errors->any())
+        Swal.fire({
+            icon: 'warning',
+            title: 'Periksa Kembali!',
+            html: `{!! implode('<br>', $errors->all()) !!}`,
+            confirmButtonColor: '#269B55'
+        });
+    @endif
+</script>
+</body>
+</html>
+
