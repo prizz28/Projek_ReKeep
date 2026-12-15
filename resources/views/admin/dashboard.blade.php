@@ -194,13 +194,7 @@
             <section class="content-card" id="latest-materials">
 
                 <div class="card-heading">
-
-                    <h3>Material Terbaru</h3>
-
-                    <span class="view-link">
-                        5 Material Terakhir
-                    </span>
-
+                    <h3>Material</h3>
                 </div>
 
                 <div class="table-wrapper">
@@ -280,13 +274,7 @@
             <section class="content-card" id="latest-requests">
 
                 <div class="card-heading">
-
-                    <h3>Permintaan Terbaru</h3>
-
-                    <span class="view-link">
-                        5 Permintaan Terakhir
-                    </span>
-
+                    <h3>Permintaan</h3>
                 </div>
 
                 <div class="table-wrapper">
