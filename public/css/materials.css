@@ -31,6 +31,7 @@ body {
     background: var(--cream);
     color: var(--text);
     line-height: 1.6;
+    padding-top: 79px; /* 78px min-height .nav-content + 1px border-bottom */
 }
 
 a {
@@ -54,9 +55,12 @@ select {
 .navbar {
     background: var(--white);
     border-bottom: 1px solid var(--border);
-    position: sticky;
+    position: fixed;
     top: 0;
-    z-index: 100;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1000;
 }
 
 .nav-content {
